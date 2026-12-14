@@ -1,0 +1,156 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { contributions } from "../data/contributions";
+
+const writeups = (await getCollection("writeups")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const projects = Array.from(new Set(contributions.map((c) => c.project)));
+const mergedCount = contributions.filter((c) => c.status === "merged").length;
+const openCount = contributions.filter((c) => c.status === "open").length;
+---
+
+<Layout>
+  <section class="hero">
+    <p class="eyebrow">Open-Source Performance Engineering</p>
+    <h1>Faster hot paths across runtimes, compilers, and tooling.</h1>
+    <p class="lead">
+      A running log of profiling investigations, benchmarked patches, and upstream
+      performance contributions by
+      <a href="https://daniellockyer.com" target="_blank" rel="noopener noreferrer">
+        Daniel Lockyer
+      </a>.
+    </p>
+  </section>
+
+  <section class="stats-grid" aria-label="Summary">
+    <div class="stat-card">
+      <div class="stat-value">{contributions.length}</div>
+      <div class="stat-label">Tracked PRs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{mergedCount}</div>
+      <div class="stat-label">Merged upstream</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{openCount}</div>
+      <div class="stat-label">In review</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{projects.length}</div>
+      <div class="stat-label">Projects</div>
+    </div>
+  </section>
+
+  {
+    writeups.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <h2>Case Studies &amp; Write-ups</h2>
+          <a href="/work" class="section-link">
+            All write-ups &rarr;
+          </a>
+        </div>
+        <div class="card-grid">
+          {writeups.slice(0, 3).map((entry) => (
+            <a href={`/work/${entry.id}`} class="card">
+              <div class="card-meta">
+                <span>{entry.data.project}</span>
+                {entry.data.impact && (
+                  <span class="badge badge-impact">{entry.data.impact}</span>
+                )}
+              </div>
+              <h3 class="card-title">{entry.data.title}</h3>
+              <p class="card-summary">{entry.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Contribution Log</h2>
+      <span class="section-link" id="contrib-count">
+        {contributions.length} entries
+      </span>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter by project">
+      <button type="button" class="filter-btn" data-project="all" aria-pressed="true">
+        All
+      </button>
+      {
+        projects.map((project) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-project={project}
+            aria-pressed="false"
+          >
+            {project}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="contrib-list" id="contrib-list">
+      {
+        contributions.map((item) => (
+          <article class="contrib-row" data-project={item.project}>
+            <div>
+              <a
+                href={item.url}
+                class="contrib-title"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.title}
+              </a>
+              <div class="contrib-sub">
+                <span>
+                  {item.repo}#{item.prNumber}
+                </span>
+                <span>{item.date}</span>
+                {item.writeupSlug && (
+                  <a href={`/work/${item.writeupSlug}`}>Write-up &rarr;</a>
+                )}
+              </div>
+            </div>
+            <div class="contrib-right">
+              {item.impact && <span class="badge badge-impact">{item.impact}</span>}
+              <span class={`badge badge-${item.status}`}>{item.status}</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const rows = document.querySelectorAll<HTMLElement>(".contrib-row");
+    const countEl = document.getElementById("contrib-count");
+
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.project ?? "all";
+        for (const b of buttons) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        }
+        let visible = 0;
+        for (const row of rows) {
+          const match = selected === "all" || row.dataset.project === selected;
+          row.hidden = !match;
+          if (match) visible++;
+        }
+        if (countEl) {
+          countEl.textContent = `${visible} ${visible === 1 ? "entry" : "entries"}`;
+        }
+      });
+    }
+  </script>
+</Layout>
