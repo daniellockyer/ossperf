@@ -2,8 +2,13 @@
 import Layout from "../layouts/Layout.astro";
 import { contributions } from "../data/contributions";
 
-const projects = Array.from(new Set(contributions.map((c) => c.project)));
+const projectCounts = new Map<string, number>();
+for (const c of contributions) {
+  projectCounts.set(c.project, (projectCounts.get(c.project) ?? 0) + 1);
+}
+const projects = Array.from(projectCounts.entries()).sort((a, b) => b[1] - a[1]);
 const mergedCount = contributions.filter((c) => c.status === "merged").length;
+const repoCount = new Set(contributions.map((c) => c.repo)).size;
 ---
 
 <Layout>
@@ -16,23 +21,23 @@ const mergedCount = contributions.filter((c) => c.status === "merged").length;
       </a>.
     </p>
     <p class="summary" id="contrib-summary">
-      {contributions.length} PRs &middot; {mergedCount} merged &middot; {projects.length} projects
+      {contributions.length} PRs &middot; {mergedCount} merged &middot; {repoCount} repositories
     </p>
   </section>
 
   <div class="filters" role="group" aria-label="Filter by project">
     <button type="button" class="filter-btn" data-project="all" aria-pressed="true">
-      All
+      All ({contributions.length})
     </button>
     {
-      projects.map((project) => (
+      projects.map(([project, count]) => (
         <button
           type="button"
           class="filter-btn"
           data-project={project}
           aria-pressed="false"
         >
-          {project}
+          {project} ({count})
         </button>
       ))
     }
