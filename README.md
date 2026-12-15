@@ -1,6 +1,6 @@
 # ossperf.com
 
-Static showcase site for open-source performance engineering work, built with [Astro](https://astro.build/) and deployed to GitHub Pages.
+Single-page list of open-source performance contributions and headline benchmark wins, built with [Astro](https://astro.build/) and deployed to GitHub Pages.
 
 ## Local Development
 
@@ -17,10 +17,9 @@ Build and type-check:
 bun run build
 ```
 
-## Updating Content
+## Adding Contributions
 
-- **Contribution log**: edit `src/data/contributions.ts`.
-- **Case studies / write-ups**: add Markdown files under `src/content/writeups/` (see `src/content/writeups/template-case-study.md` for the frontmatter schema and structure).
+Edit `src/data/contributions.ts` and push to `main` to deploy automatically via GitHub Actions.
 
 ## Custom Domain DNS (`ossperf.com`)
 
