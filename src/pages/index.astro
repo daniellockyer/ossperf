@@ -13,9 +13,9 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
 
 <Layout>
   <section class="intro">
-    <h1>Open-Source Performance Contributions</h1>
+    <h1>Open-source performance work.</h1>
     <p class="lead">
-      Upstream performance patches and benchmark wins by
+      Benchmarked patches and hot-path wins by
       <a href="https://daniellockyer.com" target="_blank" rel="noopener noreferrer">
         Daniel Lockyer
       </a>.
@@ -27,7 +27,7 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
 
   <div class="filters" role="group" aria-label="Filter by project">
     <button type="button" class="filter-btn" data-project="all" aria-pressed="true">
-      All ({contributions.length})
+      All <span class="filter-count">{contributions.length}</span>
     </button>
     {
       projects.map(([project, count]) => (
@@ -37,7 +37,7 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
           data-project={project}
           aria-pressed="false"
         >
-          {project} ({count})
+          {project} <span class="filter-count">{count}</span>
         </button>
       ))
     }
@@ -47,11 +47,7 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
     {
       contributions.map((item) => (
         <article class="contrib-row" data-project={item.project}>
-          <div class="contrib-main">
-            <div class="contrib-top">
-              <span class="win">{item.win}</span>
-              <span class={`badge badge-${item.status}`}>{item.status}</span>
-            </div>
+          <div class="contrib-body">
             <a
               href={item.url}
               class="contrib-title"
@@ -61,12 +57,12 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
               {item.title}
             </a>
             <div class="contrib-meta">
-              <span>
-                {item.repo}#{item.prNumber}
-              </span>
+              <span>{item.repo}#{item.prNumber}</span>
               <span>{item.date}</span>
+              <span class={`status status-${item.status}`}>{item.status}</span>
             </div>
           </div>
+          <div class="contrib-win">{item.win}</div>
         </article>
       ))
     }
