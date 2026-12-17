@@ -15,7 +15,6 @@ const projects = Array.from(projectCounts.entries())
   .sort((a, b) => b[1] - a[1])
   .map(([name, count]) => ({ name, count, slug: slugify(name) }));
 const mergedCount = contributions.filter((c) => c.status === "merged").length;
-const openCount = contributions.filter((c) => c.status === "open").length;
 const repoCount = new Set(contributions.map((c) => c.repo)).size;
 const latestDate = contributions[0]?.date;
 
@@ -114,53 +113,35 @@ const jsonLd = {
     </div>
   </section>
 
-  <div class="filter-bar">
-    <div class="filters" role="group" aria-label="Filter by project">
-      <button
-        type="button"
-        class="filter-btn"
-        data-project="all"
-        data-slug="all"
-        aria-pressed="true"
-      >
-        All <span class="filter-count">{contributions.length}</span>
-      </button>
-      {
-        projects.map(({ name, count, slug }) => (
-          <button
-            type="button"
-            class="filter-btn"
-            data-project={name}
-            data-slug={slug}
-            aria-pressed="false"
-          >
-            {name} <span class="filter-count">{count}</span>
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="status-filters" role="group" aria-label="Filter by status">
-      <button type="button" class="filter-btn" data-status="all" aria-pressed="true">
-        All
-      </button>
-      <button type="button" class="filter-btn" data-status="merged" aria-pressed="false">
-        Merged <span class="filter-count">{mergedCount}</span>
-      </button>
-      <button type="button" class="filter-btn" data-status="open" aria-pressed="false">
-        Open <span class="filter-count">{openCount}</span>
-      </button>
-    </div>
+  <div class="filters" role="group" aria-label="Filter by project">
+    <button
+      type="button"
+      class="filter-btn"
+      data-project="all"
+      data-slug="all"
+      aria-pressed="true"
+    >
+      All <span class="filter-count">{contributions.length}</span>
+    </button>
+    {
+      projects.map(({ name, count, slug }) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-project={name}
+          data-slug={slug}
+          aria-pressed="false"
+        >
+          {name} <span class="filter-count">{count}</span>
+        </button>
+      ))
+    }
   </div>
 
   <ul class="contrib-list" id="contrib-list">
     {
       contributions.map((item) => (
-        <li
-          class="contrib-row"
-          data-project={item.project}
-          data-status={item.status}
-        >
+        <li class="contrib-row" data-project={item.project}>
           <div class="contrib-body">
             <a
               href={item.url}
@@ -182,53 +163,32 @@ const jsonLd = {
     }
   </ul>
 
-  <p class="empty-state" id="empty-state" hidden>
-    No matching contributions.
-  </p>
-
   <script>
-    const projectButtons = document.querySelectorAll<HTMLButtonElement>("[data-project].filter-btn");
-    const statusButtons = document.querySelectorAll<HTMLButtonElement>("[data-status].filter-btn");
+    const projectButtons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
     const rows = document.querySelectorAll<HTMLElement>(".contrib-row");
-    const emptyState = document.getElementById("empty-state");
 
     let activeProject = "all";
     let activeSlug = "all";
-    let activeStatus = "all";
 
-    function applyFilters(syncUrl: boolean) {
+    function applyFilter(syncUrl: boolean) {
       for (const btn of projectButtons) {
         btn.setAttribute("aria-pressed", String(btn.dataset.project === activeProject));
       }
-      for (const btn of statusButtons) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.status === activeStatus));
-      }
-
-      let visible = 0;
       for (const row of rows) {
-        const matchProject = activeProject === "all" || row.dataset.project === activeProject;
-        const matchStatus = activeStatus === "all" || row.dataset.status === activeStatus;
-        const match = matchProject && matchStatus;
-        row.hidden = !match;
-        if (match) visible++;
+        row.hidden = activeProject !== "all" && row.dataset.project !== activeProject;
       }
-
-      if (emptyState) {
-        emptyState.hidden = visible > 0;
-      }
-
       if (syncUrl) {
-        const params = new URLSearchParams();
-        if (activeSlug !== "all") params.set("project", activeSlug);
-        if (activeStatus !== "all") params.set("status", activeStatus);
-        const query = params.toString();
-        const nextUrl = query ? `${window.location.pathname}?${query}` : window.location.pathname;
+        const nextUrl =
+          activeSlug === "all"
+            ? window.location.pathname
+            : `${window.location.pathname}?project=${encodeURIComponent(activeSlug)}`;
         window.history.replaceState(null, "", nextUrl);
       }
     }
 
-    const initialParams = new URLSearchParams(window.location.search);
-    const paramProject = initialParams.get("project")?.toLowerCase();
+    const paramProject = new URLSearchParams(window.location.search)
+      .get("project")
+      ?.toLowerCase();
     if (paramProject) {
       for (const btn of projectButtons) {
         if (
@@ -237,32 +197,17 @@ const jsonLd = {
         ) {
           activeProject = btn.dataset.project ?? "all";
           activeSlug = btn.dataset.slug ?? "all";
+          applyFilter(false);
           break;
         }
       }
-    }
-
-    const paramStatus = initialParams.get("status")?.toLowerCase();
-    if (paramStatus === "merged" || paramStatus === "open") {
-      activeStatus = paramStatus;
-    }
-
-    if (activeProject !== "all" || activeStatus !== "all") {
-      applyFilters(false);
     }
 
     for (const btn of projectButtons) {
       btn.addEventListener("click", () => {
         activeProject = btn.dataset.project ?? "all";
         activeSlug = btn.dataset.slug ?? "all";
-        applyFilters(true);
-      });
-    }
-
-    for (const btn of statusButtons) {
-      btn.addEventListener("click", () => {
-        activeStatus = btn.dataset.status ?? "all";
-        applyFilters(true);
+        applyFilter(true);
       });
     }
   </script>
