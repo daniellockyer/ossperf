@@ -120,24 +120,17 @@ const jsonLd = {
         <span class="sponsors-label">Sponsored by</span>
         <ul class="sponsor-list">
           {sponsors.map((sponsor) => (
-            <li>
-              <a
-                href={sponsor.url}
-                class="sponsor-item"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img
-                  src={sponsor.avatarUrl}
-                  alt={sponsor.name}
-                  width="22"
-                  height="22"
-                  class="sponsor-logo"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>{sponsor.name}</span>
-              </a>
+            <li class="sponsor-item">
+              <img
+                src={sponsor.avatarUrl}
+                alt={sponsor.name}
+                width="22"
+                height="22"
+                class="sponsor-logo"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{sponsor.name}</span>
             </li>
           ))}
         </ul>

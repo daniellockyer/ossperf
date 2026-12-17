@@ -222,13 +222,6 @@ h1 {
   padding: 0.3rem 0.65rem 0.3rem 0.35rem;
   border: 1px solid var(--line);
   font-size: 0.84375rem;
-  text-decoration: none;
-  transition: border-color 0.12s ease, color 0.12s ease;
-}
-
-.sponsor-item:hover {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 .sponsor-logo {
