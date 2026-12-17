@@ -188,11 +188,24 @@ h1 {
 }
 
 /* Filters */
-.filters {
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.filters,
+.status-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 1.25rem;
-  border-bottom: 1px solid var(--line);
+}
+
+.status-filters {
+  gap: 0.15rem 0.9rem;
 }
 
 .filter-btn {
@@ -219,6 +232,19 @@ h1 {
 
 .filter-count {
   color: var(--text-faint);
+}
+
+.empty-state {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-faint);
+  padding: 2rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.empty-state[hidden] {
+  display: none;
 }
 
 /* List */
