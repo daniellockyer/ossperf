@@ -85,21 +85,25 @@ const jsonLd = {
   <section class="intro">
     <h1>Open-source performance work.</h1>
     <p class="lead">
-      Benchmarked patches and hot-path wins by
+      Performance PRs by
       <a href="https://x.com/daniellockyer" target="_blank" rel="noopener noreferrer">
         Daniel Lockyer
       </a>.
+    </p>
+    <div class="intro-meta">
+      <p class="summary" id="contrib-summary">
+        {contributions.length} PRs &middot; {mergedCount} merged &middot; {repoCount} repositories
+      </p>
       <a
         href="https://github.com/sponsors/daniellockyer"
+        class="sponsor-btn"
         target="_blank"
         rel="noopener noreferrer"
       >
+        <span aria-hidden="true">&hearts;</span>
         Sponsor on GitHub
-      </a>.
-    </p>
-    <p class="summary" id="contrib-summary">
-      {contributions.length} PRs &middot; {mergedCount} merged &middot; {repoCount} repositories
-    </p>
+      </a>
+    </div>
   </section>
 
   <div class="filters" role="group" aria-label="Filter by project">

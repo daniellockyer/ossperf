@@ -150,6 +150,35 @@ h1 {
   margin: 0;
 }
 
+.intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.sponsor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #fefefe;
+  background: #263fa9;
+  border: 1px solid #263fa9;
+  padding: 0.45rem 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.sponsor-btn:hover {
+  color: #fefefe;
+  background: #1e3180;
+  border-color: #1e3180;
+}
+
 /* Filters */
 .filters {
   display: flex;
