@@ -9,9 +9,79 @@ for (const c of contributions) {
 const projects = Array.from(projectCounts.entries()).sort((a, b) => b[1] - a[1]);
 const mergedCount = contributions.filter((c) => c.status === "merged").length;
 const repoCount = new Set(contributions.map((c) => c.repo)).size;
+const latestDate = contributions[0]?.date;
+
+const pageTitle =
+  "ossperf.com — Open-Source Performance Contributions by Daniel Lockyer";
+const pageDescription = `${contributions.length} benchmarked open-source performance pull requests (${mergedCount} merged across ${repoCount} repositories) by Daniel Lockyer in OpenTelemetry, Node.js, LLVM, Git, Ghost, Gumroad, and more.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://daniellockyer.com/#person",
+      name: "Daniel Lockyer",
+      url: "https://daniellockyer.com",
+      sameAs: [
+        "https://daniellockyer.com",
+        "https://github.com/daniellockyer",
+        "https://x.com/daniellockyer",
+      ],
+      jobTitle: "Performance Engineer",
+      knowsAbout: [
+        "Performance Engineering",
+        "Open-Source Software",
+        "OpenTelemetry",
+        "Node.js",
+        "LLVM",
+        "Git",
+        "CPU Profiling",
+        "Benchmarking",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ossperf.com/#website",
+      url: "https://ossperf.com/",
+      name: "ossperf.com",
+      description: pageDescription,
+      inLanguage: "en-US",
+      author: { "@id": "https://daniellockyer.com/#person" },
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ossperf.com/#webpage",
+      url: "https://ossperf.com/",
+      name: pageTitle,
+      description: pageDescription,
+      isPartOf: { "@id": "https://ossperf.com/#website" },
+      author: { "@id": "https://daniellockyer.com/#person" },
+      dateModified: latestDate,
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Open-Source Performance Contributions",
+        numberOfItems: contributions.length,
+        itemListElement: contributions.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: item.title,
+            url: item.url,
+            codeRepository: `https://github.com/${item.repo}`,
+            datePublished: item.date,
+            author: { "@id": "https://daniellockyer.com/#person" },
+            description: `${item.project} (${item.repo}#${item.prNumber}, ${item.status}): ${item.win}`,
+          },
+        })),
+      },
+    },
+  ],
+};
 ---
 
-<Layout>
+<Layout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
   <section class="intro">
     <h1>Open-source performance work.</h1>
     <p class="lead">
@@ -43,10 +113,10 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
     }
   </div>
 
-  <div class="contrib-list" id="contrib-list">
+  <ul class="contrib-list" id="contrib-list">
     {
       contributions.map((item) => (
-        <article class="contrib-row" data-project={item.project}>
+        <li class="contrib-row" data-project={item.project}>
           <div class="contrib-body">
             <a
               href={item.url}
@@ -58,15 +128,15 @@ const repoCount = new Set(contributions.map((c) => c.repo)).size;
             </a>
             <div class="contrib-meta">
               <span>{item.repo}#{item.prNumber}</span>
-              <span>{item.date}</span>
+              <time datetime={item.date}>{item.date}</time>
               <span class={`status status-${item.status}`}>{item.status}</span>
             </div>
           </div>
           <div class="contrib-win">{item.win}</div>
-        </article>
+        </li>
       ))
     }
-  </div>
+  </ul>
 
   <script>
     const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");

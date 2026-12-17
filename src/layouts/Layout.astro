@@ -4,14 +4,17 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
-  title = "ossperf — Open-Source Performance Contributions",
-  description = "Open-source performance contributions and benchmark wins by Daniel Lockyer.",
+  title = "ossperf.com — Open-Source Performance Contributions by Daniel Lockyer",
+  description = "Benchmarked open-source performance patches and hot-path wins by Daniel Lockyer across OpenTelemetry, Node.js, LLVM, Git, Ghost, Gumroad, and more.",
+  jsonLd,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const ogImageUrl = new URL("/og.png", Astro.site).toString();
 ---
 
 <!doctype html>
@@ -21,12 +24,83 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Daniel Lockyer" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
+    <meta
+      name="theme-color"
+      content="#fefefe"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0a0a"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="ossperf.com" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="ossperf.com — Open-source performance contributions and benchmark wins by Daniel Lockyer"
+    />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@daniellockyer" />
+    <meta name="twitter:creator" content="@daniellockyer" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta
+      name="twitter:image:alt"
+      content="ossperf.com — Open-source performance contributions and benchmark wins by Daniel Lockyer"
+    />
+
+    <!-- Identity & machine-readable feeds -->
+    <link rel="me" href="https://daniellockyer.com" />
+    <link rel="me" href="https://github.com/daniellockyer" />
+    <link rel="me" href="https://x.com/daniellockyer" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="ossperf.com — Open-Source Performance Contributions"
+      href="/rss.xml"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      title="ossperf.com — Contributions Dataset (JSON)"
+      href="/contributions.json"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="ossperf.com — LLMs.txt"
+      href="/llms.txt"
+    />
+
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
   </head>
   <body>
     <header class="site-header">
