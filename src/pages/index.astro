@@ -116,9 +116,13 @@ const jsonLd = {
 
   {
     sponsors.length > 0 && (
-      <section class="sponsors" aria-label="Sponsors">
-        <span class="sponsors-label">Sponsored by</span>
-        <ul class="sponsor-list">
+      <section class="sponsors" aria-labelledby="sponsors-heading">
+        <div class="sponsors-head">
+          <h2 id="sponsors-heading" class="section-heading">
+            Supported by
+          </h2>
+        </div>
+        <ul class="sponsor-grid">
           {sponsors.map((sponsor) => (
             <li>
               <a
@@ -130,13 +134,16 @@ const jsonLd = {
                 <img
                   src={sponsor.avatarUrl}
                   alt={sponsor.name}
-                  width="22"
-                  height="22"
+                  width="28"
+                  height="28"
                   class="sponsor-logo"
                   loading="lazy"
                   decoding="async"
                 />
-                <span>{sponsor.name}</span>
+                <span class="sponsor-text">
+                  <span class="sponsor-name">{sponsor.name}</span>
+                  <span class="sponsor-note">{sponsor.note}</span>
+                </span>
               </a>
             </li>
           ))}

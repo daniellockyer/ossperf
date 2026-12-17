@@ -1,29 +1,35 @@
 export interface Sponsor {
   name: string;
-  handle: string;
+  note: string;
   url: string;
   avatarUrl: string;
 }
 
 /**
- * Active GitHub Sponsors (https://github.com/sponsors/daniellockyer).
+ * Supporters and active GitHub Sponsors (https://github.com/sponsors/daniellockyer).
  */
 export const sponsors: Sponsor[] = [
   {
+    name: "OpenAI",
+    note: "OSS Pro plan",
+    url: "https://openai.com/",
+    avatarUrl: "/logos/openai.svg",
+  },
+  {
     name: "Neon Open Source Treasury",
-    handle: "Neon-Open-Source-Treasury",
+    note: "GitHub Sponsor",
     url: "https://neon.com/programs/open-source",
     avatarUrl: "https://avatars.githubusercontent.com/u/240764688?s=96&v=4",
   },
   {
     name: "andy tran",
-    handle: "aatran14",
+    note: "GitHub Sponsor",
     url: "https://andy-tran.org/",
     avatarUrl: "https://avatars.githubusercontent.com/u/137029042?s=96&v=4",
   },
   {
     name: "Leonie",
-    handle: "spaceemotion",
+    note: "GitHub Sponsor",
     url: "https://spaceemotion.net",
     avatarUrl: "https://avatars.githubusercontent.com/u/429147?s=96&v=4",
   },

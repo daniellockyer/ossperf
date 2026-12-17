@@ -189,53 +189,75 @@ h1 {
 
 /* Sponsors */
 .sponsors {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0.75rem;
-  margin-bottom: 2.5rem;
-  padding-top: 1.25rem;
+  margin-bottom: 2.75rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
 
-.sponsors-label {
-  font-family: var(--font-mono);
-  font-size: 0.78125rem;
-  color: var(--text-faint);
-  margin-right: 0.25rem;
+.sponsors-head {
+  margin-bottom: 0.9rem;
 }
 
-.sponsor-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+.section-heading {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.65rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
 .sponsor-item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
   border: 1px solid var(--line);
-  font-size: 0.84375rem;
   text-decoration: none;
   transition: border-color 0.12s ease, color 0.12s ease;
 }
 
 .sponsor-item:hover {
   border-color: var(--accent);
-  color: var(--accent);
 }
 
 .sponsor-logo {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   object-fit: cover;
+}
+
+.sponsor-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.sponsor-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sponsor-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-faint);
 }
 
 /* Filters */
