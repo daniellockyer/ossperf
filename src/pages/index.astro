@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { contributions } from "../data/contributions";
+import { sponsors } from "../data/sponsors";
 
 const projectCounts = new Map<string, number>();
 for (const c of contributions) {
@@ -112,6 +113,37 @@ const jsonLd = {
       </a>
     </div>
   </section>
+
+  {
+    sponsors.length > 0 && (
+      <section class="sponsors" aria-label="Sponsors">
+        <span class="sponsors-label">Sponsored by</span>
+        <ul class="sponsor-list">
+          {sponsors.map((sponsor) => (
+            <li>
+              <a
+                href={sponsor.url}
+                class="sponsor-item"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src={sponsor.avatarUrl}
+                  alt={sponsor.name}
+                  width="22"
+                  height="22"
+                  class="sponsor-logo"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{sponsor.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <div class="filters" role="group" aria-label="Filter by project">
     <button
