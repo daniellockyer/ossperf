@@ -27,6 +27,16 @@ export const contributions: Contribution[] = [
   {
     project: "Git",
     repo: "gitgitgadget/git",
+    prNumber: 2369,
+    title: "pack-bitmap: drop redundant offset_to_pack_pos() in try_partial_reuse()",
+    url: "https://github.com/gitgitgadget/git/pull/2369",
+    win: "Removes redundant revindex binary search per delta",
+    status: "open",
+    date: "2026-12-15",
+  },
+  {
+    project: "Git",
+    repo: "gitgitgadget/git",
     prNumber: 2367,
     title: "diff-delta: extend candidate matches 16 bytes at a time",
     url: "https://github.com/gitgitgadget/git/pull/2367",
