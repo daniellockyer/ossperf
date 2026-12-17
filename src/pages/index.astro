@@ -114,6 +114,67 @@ const jsonLd = {
     </div>
   </section>
 
+  <div class="filters" id="filters" role="group" aria-label="Filter by project">
+    <button
+      type="button"
+      class="filter-btn"
+      data-project="all"
+      data-slug="all"
+      aria-pressed="true"
+    >
+      All <span class="filter-count">{contributions.length}</span>
+    </button>
+    {
+      projects.map(({ name, count, slug }) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-project={name}
+          data-slug={slug}
+          aria-pressed="false"
+        >
+          {name} <span class="filter-count">{count}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <ul class="contrib-list" id="contrib-list">
+    {
+      contributions.map((item, index) => (
+        <li
+          class="contrib-row"
+          data-project={item.project}
+          hidden={index >= 15}
+        >
+          <div class="contrib-body">
+            <a
+              href={item.url}
+              class="contrib-title"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.title}
+            </a>
+            <div class="contrib-meta">
+              <span>{item.repo}#{item.prNumber}</span>
+              <time datetime={item.date}>{item.date}</time>
+              <span class={`status status-${item.status}`}>{item.status}</span>
+            </div>
+          </div>
+          <div class="contrib-win">{item.win}</div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <nav class="pagination" id="pagination" aria-label="Pagination">
+    <span class="pagination-info" id="pagination-info">
+      1&ndash;{Math.min(15, contributions.length)} of {contributions.length}
+    </span>
+    <div class="pagination-controls" id="pagination-controls"></div>
+  </nav>
+
   {
     sponsors.length > 0 && (
       <section class="sponsors" aria-labelledby="sponsors-heading">
@@ -152,82 +213,113 @@ const jsonLd = {
     )
   }
 
-  <div class="filters" role="group" aria-label="Filter by project">
-    <button
-      type="button"
-      class="filter-btn"
-      data-project="all"
-      data-slug="all"
-      aria-pressed="true"
-    >
-      All <span class="filter-count">{contributions.length}</span>
-    </button>
-    {
-      projects.map(({ name, count, slug }) => (
-        <button
-          type="button"
-          class="filter-btn"
-          data-project={name}
-          data-slug={slug}
-          aria-pressed="false"
-        >
-          {name} <span class="filter-count">{count}</span>
-        </button>
-      ))
-    }
-  </div>
-
-  <ul class="contrib-list" id="contrib-list">
-    {
-      contributions.map((item) => (
-        <li class="contrib-row" data-project={item.project}>
-          <div class="contrib-body">
-            <a
-              href={item.url}
-              class="contrib-title"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {item.title}
-            </a>
-            <div class="contrib-meta">
-              <span>{item.repo}#{item.prNumber}</span>
-              <time datetime={item.date}>{item.date}</time>
-              <span class={`status status-${item.status}`}>{item.status}</span>
-            </div>
-          </div>
-          <div class="contrib-win">{item.win}</div>
-        </li>
-      ))
-    }
-  </ul>
-
   <script>
+    const PAGE_SIZE = 15;
     const projectButtons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
-    const rows = document.querySelectorAll<HTMLElement>(".contrib-row");
+    const rows = Array.from(document.querySelectorAll<HTMLElement>(".contrib-row"));
+    const filtersEl = document.getElementById("filters");
+    const paginationEl = document.getElementById("pagination");
+    const paginationInfoEl = document.getElementById("pagination-info");
+    const paginationControlsEl = document.getElementById("pagination-controls");
 
     let activeProject = "all";
     let activeSlug = "all";
+    let currentPage = 1;
 
-    function applyFilter(syncUrl: boolean) {
+    function syncUrl() {
+      const params = new URLSearchParams();
+      if (activeSlug !== "all") params.set("project", activeSlug);
+      if (currentPage > 1) params.set("page", String(currentPage));
+      const query = params.toString();
+      const nextUrl = query
+        ? `${window.location.pathname}?${query}`
+        : window.location.pathname;
+      window.history.replaceState(null, "", nextUrl);
+    }
+
+    function render(shouldSyncUrl: boolean, shouldScroll = false) {
       for (const btn of projectButtons) {
         btn.setAttribute("aria-pressed", String(btn.dataset.project === activeProject));
       }
+
+      const matching = rows.filter(
+        (row) => activeProject === "all" || row.dataset.project === activeProject,
+      );
+      const total = matching.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const end = start + PAGE_SIZE;
+
+      const visibleSet = new Set(matching.slice(start, end));
       for (const row of rows) {
-        row.hidden = activeProject !== "all" && row.dataset.project !== activeProject;
+        row.hidden = !visibleSet.has(row);
       }
-      if (syncUrl) {
-        const nextUrl =
-          activeSlug === "all"
-            ? window.location.pathname
-            : `${window.location.pathname}?project=${encodeURIComponent(activeSlug)}`;
-        window.history.replaceState(null, "", nextUrl);
+
+      if (paginationEl && paginationInfoEl && paginationControlsEl) {
+        if (totalPages <= 1) {
+          paginationEl.hidden = true;
+        } else {
+          paginationEl.hidden = false;
+          paginationInfoEl.textContent = `${start + 1}–${Math.min(end, total)} of ${total}`;
+
+          paginationControlsEl.innerHTML = "";
+
+          const prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "page-btn";
+          prevBtn.textContent = "← Prev";
+          prevBtn.disabled = currentPage === 1;
+          prevBtn.addEventListener("click", () => {
+            currentPage--;
+            render(true, true);
+          });
+          paginationControlsEl.appendChild(prevBtn);
+
+          for (let page = 1; page <= totalPages; page++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "page-btn";
+            btn.textContent = String(page);
+            if (page === currentPage) {
+              btn.setAttribute("aria-current", "page");
+            }
+            btn.addEventListener("click", () => {
+              currentPage = page;
+              render(true, true);
+            });
+            paginationControlsEl.appendChild(btn);
+          }
+
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "page-btn";
+          nextBtn.textContent = "Next →";
+          nextBtn.disabled = currentPage === totalPages;
+          nextBtn.addEventListener("click", () => {
+            currentPage++;
+            render(true, true);
+          });
+          paginationControlsEl.appendChild(nextBtn);
+        }
+      }
+
+      if (shouldSyncUrl) {
+        syncUrl();
+      }
+
+      if (shouldScroll && filtersEl) {
+        const rect = filtersEl.getBoundingClientRect();
+        if (rect.top < 0) {
+          filtersEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     }
 
-    const paramProject = new URLSearchParams(window.location.search)
-      .get("project")
-      ?.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    const paramProject = params.get("project")?.toLowerCase();
     if (paramProject) {
       for (const btn of projectButtons) {
         if (
@@ -236,17 +328,24 @@ const jsonLd = {
         ) {
           activeProject = btn.dataset.project ?? "all";
           activeSlug = btn.dataset.slug ?? "all";
-          applyFilter(false);
           break;
         }
       }
     }
 
+    const paramPage = Number.parseInt(params.get("page") ?? "", 10);
+    if (Number.isFinite(paramPage) && paramPage > 1) {
+      currentPage = paramPage;
+    }
+
+    render(false);
+
     for (const btn of projectButtons) {
       btn.addEventListener("click", () => {
         activeProject = btn.dataset.project ?? "all";
         activeSlug = btn.dataset.slug ?? "all";
-        applyFilter(true);
+        currentPage = 1;
+        render(true);
       });
     }
   </script>
