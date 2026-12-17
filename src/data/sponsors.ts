@@ -11,8 +11,8 @@ export interface Sponsor {
 export const sponsors: Sponsor[] = [
   {
     name: "OpenAI",
-    note: "OSS Pro plan",
-    url: "https://openai.com/",
+    note: "Codex for OSS",
+    url: "https://openai.com/form/codex-for-oss/",
     avatarUrl: "/logos/openai.svg",
   },
   {
