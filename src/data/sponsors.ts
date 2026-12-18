@@ -33,4 +33,16 @@ export const sponsors: Sponsor[] = [
     url: "https://spaceemotion.net",
     avatarUrl: "https://avatars.githubusercontent.com/u/429147?s=96&v=4",
   },
+  {
+    name: "Flo",
+    note: "GitHub Sponsor",
+    url: "https://steamsets.com",
+    avatarUrl: "https://avatars.githubusercontent.com/u/53355483?s=96&v=4",
+  },
+  {
+    name: "naaiyy",
+    note: "GitHub Sponsor",
+    url: "https://glassapp.dev/",
+    avatarUrl: "https://avatars.githubusercontent.com/u/187523093?s=96&v=4",
+  },
 ];
