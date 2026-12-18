@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "LZ4",
+    repo: "lz4/lz4",
+    prNumber: 2311,
+    title: "lz4, lz4hc: add fast path for inputs < LZ4_minLength in one-shot APIs",
+    url: "https://github.com/lz4/lz4/pull/2311",
+    win: "18–31× default / 662–1594× HC (0–12 B)",
+    status: "open",
+    date: "2026-12-18",
+  },
+  {
     project: "Git",
     repo: "gitgitgadget/git",
     prNumber: 2369,

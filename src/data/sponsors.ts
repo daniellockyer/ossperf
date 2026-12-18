@@ -45,4 +45,10 @@ export const sponsors: Sponsor[] = [
     url: "https://github.com/naaiyy",
     avatarUrl: "https://avatars.githubusercontent.com/u/187523093?s=96&v=4",
   },
+  {
+    name: "Coreload",
+    note: "GitHub Sponsor",
+    url: "https://github.com/coreloadhq",
+    avatarUrl: "https://avatars.githubusercontent.com/u/347063220?s=96&v=4",
+  },
 ];
