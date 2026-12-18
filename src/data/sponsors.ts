@@ -16,6 +16,12 @@ export const sponsors: Sponsor[] = [
     avatarUrl: "/logos/openai.svg",
   },
   {
+    name: "Grok",
+    note: "Grok Builders",
+    url: "https://grok.com/builders",
+    avatarUrl: "/logos/grok.svg",
+  },
+  {
     name: "Neon Open Source Treasury",
     note: "GitHub Sponsor",
     url: "https://github.com/Neon-Open-Source-Treasury",
