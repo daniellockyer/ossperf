@@ -166,7 +166,7 @@ h1 {
   gap: 0.75rem 1.5rem;
 }
 
-.sponsor-btn {
+.support-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -181,7 +181,7 @@ h1 {
   transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
-.sponsor-btn:hover {
+.support-cta:hover {
   color: #fefefe;
   background: #1e3180;
   border-color: #1e3180;
@@ -244,14 +244,14 @@ h1 {
   cursor: default;
 }
 
-/* Sponsors */
-.sponsors {
+/* Backers */
+.backers {
   margin-top: 3.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
 
-.sponsors-head {
+.backers-head {
   margin-bottom: 0.9rem;
 }
 
@@ -265,7 +265,7 @@ h1 {
   margin: 0;
 }
 
-.sponsor-grid {
+.backer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 0.65rem;
@@ -274,7 +274,7 @@ h1 {
   margin: 0;
 }
 
-.sponsor-item {
+.backer-item {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -284,11 +284,11 @@ h1 {
   transition: border-color 0.12s ease, color 0.12s ease;
 }
 
-.sponsor-item:hover {
+.backer-item:hover {
   border-color: var(--accent);
 }
 
-.sponsor-logo {
+.backer-logo {
   display: block;
   width: 28px;
   height: 28px;
@@ -296,14 +296,14 @@ h1 {
   object-fit: cover;
 }
 
-.sponsor-text {
+.backer-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
   line-height: 1.25;
 }
 
-.sponsor-name {
+.backer-name {
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -311,7 +311,7 @@ h1 {
   text-overflow: ellipsis;
 }
 
-.sponsor-note {
+.backer-note {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-faint);

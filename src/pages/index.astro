@@ -104,7 +104,7 @@ const jsonLd = {
       </p>
       <a
         href="https://github.com/sponsors/daniellockyer"
-        class="sponsor-btn"
+        class="support-cta"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -177,18 +177,18 @@ const jsonLd = {
 
   {
     sponsors.length > 0 && (
-      <section class="sponsors" aria-labelledby="sponsors-heading">
-        <div class="sponsors-head">
-          <h2 id="sponsors-heading" class="section-heading">
+      <section class="backers" aria-labelledby="backers-heading">
+        <div class="backers-head">
+          <h2 id="backers-heading" class="section-heading">
             Supported by
           </h2>
         </div>
-        <ul class="sponsor-grid">
+        <ul class="backer-grid">
           {sponsors.map((sponsor) => (
             <li>
               <a
                 href={sponsor.url}
-                class="sponsor-item"
+                class="backer-item"
                 target="_blank"
                 rel="nofollow sponsored noopener noreferrer"
               >
@@ -197,13 +197,13 @@ const jsonLd = {
                   alt={sponsor.name}
                   width="28"
                   height="28"
-                  class="sponsor-logo"
+                  class="backer-logo"
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="sponsor-text">
-                  <span class="sponsor-name">{sponsor.name}</span>
-                  <span class="sponsor-note">{sponsor.note}</span>
+                <span class="backer-text">
+                  <span class="backer-name">{sponsor.name}</span>
+                  <span class="backer-note">{sponsor.note}</span>
                 </span>
               </a>
             </li>
