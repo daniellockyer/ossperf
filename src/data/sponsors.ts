@@ -51,4 +51,10 @@ export const sponsors: Sponsor[] = [
     url: "https://github.com/coreloadhq",
     avatarUrl: "https://avatars.githubusercontent.com/u/347063220?s=96&v=4",
   },
+  {
+    name: "HTML/CSS to Image API",
+    note: "GitHub Sponsor",
+    url: "https://github.com/htmlcsstoimage",
+    avatarUrl: "https://avatars.githubusercontent.com/u/44075716?s=96&v=4",
+  },
 ];
