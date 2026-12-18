@@ -18,31 +18,31 @@ export const sponsors: Sponsor[] = [
   {
     name: "Neon Open Source Treasury",
     note: "GitHub Sponsor",
-    url: "https://neon.com/programs/open-source",
+    url: "https://github.com/Neon-Open-Source-Treasury",
     avatarUrl: "https://avatars.githubusercontent.com/u/240764688?s=96&v=4",
   },
   {
     name: "andy tran",
     note: "GitHub Sponsor",
-    url: "https://andy-tran.org/",
+    url: "https://github.com/aatran14",
     avatarUrl: "https://avatars.githubusercontent.com/u/137029042?s=96&v=4",
   },
   {
     name: "Leonie",
     note: "GitHub Sponsor",
-    url: "https://spaceemotion.net",
+    url: "https://github.com/spaceemotion",
     avatarUrl: "https://avatars.githubusercontent.com/u/429147?s=96&v=4",
   },
   {
     name: "Flo",
     note: "GitHub Sponsor",
-    url: "https://steamsets.com",
+    url: "https://github.com/Flo4604",
     avatarUrl: "https://avatars.githubusercontent.com/u/53355483?s=96&v=4",
   },
   {
     name: "naaiyy",
     note: "GitHub Sponsor",
-    url: "https://glassapp.dev/",
+    url: "https://github.com/naaiyy",
     avatarUrl: "https://avatars.githubusercontent.com/u/187523093?s=96&v=4",
   },
 ];
