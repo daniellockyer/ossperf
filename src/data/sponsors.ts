@@ -69,4 +69,10 @@ export const sponsors: Sponsor[] = [
     url: "https://github.com/unkeyed",
     avatarUrl: "https://avatars.githubusercontent.com/u/138932600?s=96&v=4",
   },
+  {
+    name: "Erick Jesus",
+    note: "GitHub Sponsor",
+    url: "https://github.com/ErickJ3",
+    avatarUrl: "https://avatars.githubusercontent.com/u/87315913?s=96&v=4",
+  },
 ];
