@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "Git",
+    repo: "gitgitgadget/git",
+    prNumber: 2377,
+    title: "grep: avoid hanging on trailing whitespace with -W",
+    url: "https://github.com/gitgitgadget/git/pull/2377",
+    win: "Fixes infinite loop / hang in git grep -W",
+    status: "open",
+    date: "2026-12-19",
+  },
+  {
     project: "LZ4",
     repo: "lz4/lz4",
     prNumber: 2311,
