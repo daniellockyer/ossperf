@@ -1,0 +1,34 @@
+---
+import type { ProjectInfo } from "../lib/projects";
+
+interface Props {
+  projects: ProjectInfo[];
+  totalCount: number;
+  activeSlug: string | "all";
+}
+
+const { projects, totalCount, activeSlug } = Astro.props;
+---
+
+<nav class="filters" id="filters" aria-label="Filter by project">
+  <a
+    href="/"
+    class="filter-btn"
+    data-slug="all"
+    aria-current={activeSlug === "all" ? "page" : undefined}
+  >
+    All <span class="filter-count">{totalCount}</span>
+  </a>
+  {
+    projects.map(({ name, count, slug, path }) => (
+      <a
+        href={path}
+        class="filter-btn"
+        data-slug={slug}
+        aria-current={activeSlug === slug ? "page" : undefined}
+      >
+        {name} <span class="filter-count">{count}</span>
+      </a>
+    ))
+  }
+</nav>

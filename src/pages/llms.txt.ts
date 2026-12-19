@@ -1,19 +1,16 @@
 import type { APIRoute } from "astro";
 import { contributions } from "../data/contributions";
+import { getProjects, getSiteStats } from "../lib/projects";
 
 export const GET: APIRoute = () => {
-  const mergedCount = contributions.filter((c) => c.status === "merged").length;
-  const openCount = contributions.filter((c) => c.status === "open").length;
-  const repoCount = new Set(contributions.map((c) => c.repo)).size;
-  const latestDate = contributions[0]?.date ?? "";
+  const { mergedCount, openCount, repoCount, latestDate } = getSiteStats();
+  const projects = getProjects();
 
-  const projectCounts = new Map<string, number>();
-  for (const c of contributions) {
-    projectCounts.set(c.project, (projectCounts.get(c.project) ?? 0) + 1);
-  }
-  const projectSummary = Array.from(projectCounts.entries())
-    .sort((a, b) => b[1] - a[1])
-    .map(([name, count]) => `- **${name}**: ${count} PRs`)
+  const projectSummary = projects
+    .map(
+      (project) =>
+        `- [${project.name}](https://ossperf.com${project.path}): ${project.count} ${project.count === 1 ? "PR" : "PRs"} (${project.mergedCount} merged)`,
+    )
     .join("\n");
 
   const highlights = [

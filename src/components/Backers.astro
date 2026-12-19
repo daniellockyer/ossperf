@@ -1,0 +1,41 @@
+---
+import { sponsors } from "../data/sponsors";
+---
+
+{
+  sponsors.length > 0 && (
+    <section class="backers" aria-labelledby="backers-heading">
+      <div class="backers-head">
+        <h2 id="backers-heading" class="section-heading">
+          Supported by
+        </h2>
+      </div>
+      <ul class="backer-grid">
+        {sponsors.map((backer) => (
+          <li>
+            <a
+              href={backer.url}
+              class="backer-item"
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              <img
+                src={backer.avatarUrl}
+                alt={backer.name}
+                width="28"
+                height="28"
+                class="backer-logo"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="backer-text">
+                <span class="backer-name">{backer.name}</span>
+                <span class="backer-note">{backer.note}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -326,6 +326,7 @@ h1 {
 }
 
 .filter-btn {
+  display: inline-block;
   appearance: none;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -334,14 +335,17 @@ h1 {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   padding: 0.5rem 0;
+  text-decoration: none;
   cursor: pointer;
   transition: color 0.12s ease, border-color 0.12s ease;
 }
 
 .filter-btn:hover {
   color: var(--text);
+  text-decoration: none;
 }
 
+.filter-btn[aria-current="page"],
 .filter-btn[aria-pressed="true"] {
   color: var(--text);
   border-bottom-color: var(--line-strong);

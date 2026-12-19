@@ -1,0 +1,146 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../layouts/Layout.astro";
+import ProjectTabs from "../components/ProjectTabs.astro";
+import ContribRow from "../components/ContribRow.astro";
+import Backers from "../components/Backers.astro";
+import {
+  buildPersonSchema,
+  formatRepoCount,
+  getProjects,
+  getSiteStats,
+  type ProjectInfo,
+} from "../lib/projects";
+
+export const getStaticPaths: GetStaticPaths = () =>
+  getProjects().map((project) => ({
+    params: { project: project.slug },
+    props: { project },
+  }));
+
+interface Props {
+  project: ProjectInfo;
+}
+
+const { project } = Astro.props;
+const projects = getProjects();
+const stats = getSiteStats();
+
+const pageUrl = `https://ossperf.com${project.path}`;
+const prLabel = project.count === 1 ? "pull request" : "pull requests";
+const prShort = project.count === 1 ? "PR" : "PRs";
+const repoPreview =
+  project.repos.length <= 3
+    ? project.repos.join(", ")
+    : `${project.repos.slice(0, 3).join(", ")}, and ${project.repos.length - 3} more`;
+
+const pageTitle = `${project.name} Performance Contributions — ossperf.com`;
+const pageDescription = `${project.count} benchmarked ${project.name} performance ${prLabel} (${project.mergedCount} merged across ${formatRepoCount(project.repoCount)}: ${repoPreview}) by Daniel Lockyer.`;
+const ogImageAlt = `${project.name} performance contributions by Daniel Lockyer — ${project.count} ${prShort}, ${project.mergedCount} merged`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    buildPersonSchema(projects.map((p) => p.name)),
+    {
+      "@type": "WebSite",
+      "@id": "https://ossperf.com/#website",
+      url: "https://ossperf.com/",
+      name: "ossperf.com",
+      inLanguage: "en-US",
+      author: { "@id": "https://daniellockyer.com/#person" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "ossperf.com",
+          item: "https://ossperf.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: project.name,
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageTitle,
+      description: pageDescription,
+      isPartOf: { "@id": "https://ossperf.com/#website" },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      author: { "@id": "https://daniellockyer.com/#person" },
+      dateModified: project.latestDate,
+      mainEntity: {
+        "@type": "ItemList",
+        name: `${project.name} Performance Contributions`,
+        numberOfItems: project.count,
+        itemListElement: project.contributions.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: item.title,
+            url: item.url,
+            codeRepository: `https://github.com/${item.repo}`,
+            datePublished: item.date,
+            author: { "@id": "https://daniellockyer.com/#person" },
+            description: `${item.project} (${item.repo}#${item.prNumber}, ${item.status}): ${item.win}`,
+          },
+        })),
+      },
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={project.ogImagePath}
+  ogImageAlt={ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <section class="intro">
+    <h1>{project.name} performance work.</h1>
+    <p class="lead">
+      by
+      <a href="https://x.com/daniellockyer" target="_blank" rel="noopener noreferrer">
+        Daniel Lockyer
+      </a>
+    </p>
+    <div class="intro-meta">
+      <p class="summary" id="contrib-summary">
+        {project.count} {prShort} &middot; {project.mergedCount} merged &middot; {formatRepoCount(project.repoCount)}
+      </p>
+      <a
+        href="https://github.com/sponsors/daniellockyer"
+        class="support-cta"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span aria-hidden="true">&hearts;</span>
+        Sponsor on GitHub
+      </a>
+    </div>
+  </section>
+
+  <ProjectTabs
+    projects={projects}
+    totalCount={stats.totalCount}
+    activeSlug={project.slug}
+  />
+
+  <ul class="contrib-list" id="contrib-list">
+    {project.contributions.map((item) => <ContribRow item={item} />)}
+  </ul>
+
+  <Backers />
+</Layout>

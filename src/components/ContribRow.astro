@@ -1,0 +1,29 @@
+---
+import type { Contribution } from "../data/contributions";
+
+interface Props {
+  item: Contribution;
+  hidden?: boolean;
+}
+
+const { item, hidden = false } = Astro.props;
+---
+
+<li class="contrib-row" data-project={item.project} hidden={hidden}>
+  <div class="contrib-body">
+    <a
+      href={item.url}
+      class="contrib-title"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {item.title}
+    </a>
+    <div class="contrib-meta">
+      <span>{item.repo}#{item.prNumber}</span>
+      <time datetime={item.date}>{item.date}</time>
+      <span class={`status status-${item.status}`}>{item.status}</span>
+    </div>
+  </div>
+  <div class="contrib-win">{item.win}</div>
+</li>

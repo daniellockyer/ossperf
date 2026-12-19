@@ -4,17 +4,25 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   jsonLd?: Record<string, unknown>;
 }
 
 const {
   title = "ossperf.com — Open-Source Performance Contributions by Daniel Lockyer",
-  description = "Benchmarked open-source performance patches and hot-path wins by Daniel Lockyer across OpenTelemetry, Node.js, LLVM, Git, Ghost, Gumroad, and more.",
+  description = "Benchmarked open-source performance patches and hot-path wins by Daniel Lockyer across OpenTelemetry, Node.js, LLVM, Git, LZ4, Ghost, Gumroad, and more.",
+  ogImage = "/og.png",
+  ogImageAlt = "ossperf.com — Open-source performance contributions and benchmark wins by Daniel Lockyer",
   jsonLd,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImageUrl = new URL("/og.png", Astro.site).toString();
+const canonicalPath =
+  Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/")
+    ? Astro.url.pathname
+    : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
+const ogImageUrl = new URL(ogImage, Astro.site).toString();
 ---
 
 <!doctype html>
@@ -52,10 +60,7 @@ const ogImageUrl = new URL("/og.png", Astro.site).toString();
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="ossperf.com — Open-source performance contributions and benchmark wins by Daniel Lockyer"
-    />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -64,10 +69,7 @@ const ogImageUrl = new URL("/og.png", Astro.site).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta
-      name="twitter:image:alt"
-      content="ossperf.com — Open-source performance contributions and benchmark wins by Daniel Lockyer"
-    />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Identity & machine-readable feeds -->
     <link rel="me" href="https://daniellockyer.com" />

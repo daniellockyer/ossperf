@@ -1,53 +1,27 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ProjectTabs from "../components/ProjectTabs.astro";
+import ContribRow from "../components/ContribRow.astro";
+import Backers from "../components/Backers.astro";
 import { contributions } from "../data/contributions";
-import { sponsors } from "../data/sponsors";
+import {
+  buildPersonSchema,
+  formatRepoCount,
+  getProjects,
+  getSiteStats,
+} from "../lib/projects";
 
-const projectCounts = new Map<string, number>();
-for (const c of contributions) {
-  projectCounts.set(c.project, (projectCounts.get(c.project) ?? 0) + 1);
-}
-const slugify = (value: string) =>
-  value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-const projects = Array.from(projectCounts.entries())
-  .sort((a, b) => b[1] - a[1])
-  .map(([name, count]) => ({ name, count, slug: slugify(name) }));
-const mergedCount = contributions.filter((c) => c.status === "merged").length;
-const repoCount = new Set(contributions.map((c) => c.repo)).size;
-const latestDate = contributions[0]?.date;
+const projects = getProjects();
+const stats = getSiteStats();
 
 const pageTitle =
   "ossperf.com — Open-Source Performance Contributions by Daniel Lockyer";
-const pageDescription = `${contributions.length} benchmarked open-source performance pull requests (${mergedCount} merged across ${repoCount} repositories) by Daniel Lockyer in OpenTelemetry, Node.js, LLVM, Git, Ghost, Gumroad, and more.`;
+const pageDescription = `${stats.totalCount} benchmarked open-source performance pull requests (${stats.mergedCount} merged across ${formatRepoCount(stats.repoCount)}) by Daniel Lockyer in OpenTelemetry, Node.js, LLVM, Git, LZ4, Ghost, Gumroad, and more.`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://daniellockyer.com/#person",
-      name: "Daniel Lockyer",
-      url: "https://daniellockyer.com",
-      sameAs: [
-        "https://daniellockyer.com",
-        "https://github.com/daniellockyer",
-        "https://x.com/daniellockyer",
-      ],
-      jobTitle: "Performance Engineer",
-      knowsAbout: [
-        "Performance Engineering",
-        "Open-Source Software",
-        "OpenTelemetry",
-        "Node.js",
-        "LLVM",
-        "Git",
-        "CPU Profiling",
-        "Benchmarking",
-      ],
-    },
+    buildPersonSchema(projects.map((p) => p.name)),
     {
       "@type": "WebSite",
       "@id": "https://ossperf.com/#website",
@@ -65,7 +39,7 @@ const jsonLd = {
       description: pageDescription,
       isPartOf: { "@id": "https://ossperf.com/#website" },
       author: { "@id": "https://daniellockyer.com/#person" },
-      dateModified: latestDate,
+      dateModified: stats.latestDate,
       mainEntity: {
         "@type": "ItemList",
         name: "Open-Source Performance Contributions",
@@ -100,7 +74,7 @@ const jsonLd = {
     </p>
     <div class="intro-meta">
       <p class="summary" id="contrib-summary">
-        {contributions.length} PRs &middot; {mergedCount} merged &middot; {repoCount} repositories
+        {stats.totalCount} PRs &middot; {stats.mergedCount} merged &middot; {formatRepoCount(stats.repoCount)}
       </p>
       <a
         href="https://github.com/sponsors/daniellockyer"
@@ -114,56 +88,16 @@ const jsonLd = {
     </div>
   </section>
 
-  <div class="filters" id="filters" role="group" aria-label="Filter by project">
-    <button
-      type="button"
-      class="filter-btn"
-      data-project="all"
-      data-slug="all"
-      aria-pressed="true"
-    >
-      All <span class="filter-count">{contributions.length}</span>
-    </button>
-    {
-      projects.map(({ name, count, slug }) => (
-        <button
-          type="button"
-          class="filter-btn"
-          data-project={name}
-          data-slug={slug}
-          aria-pressed="false"
-        >
-          {name} <span class="filter-count">{count}</span>
-        </button>
-      ))
-    }
-  </div>
+  <ProjectTabs
+    projects={projects}
+    totalCount={stats.totalCount}
+    activeSlug="all"
+  />
 
   <ul class="contrib-list" id="contrib-list">
     {
       contributions.map((item, index) => (
-        <li
-          class="contrib-row"
-          data-project={item.project}
-          hidden={index >= 15}
-        >
-          <div class="contrib-body">
-            <a
-              href={item.url}
-              class="contrib-title"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {item.title}
-            </a>
-            <div class="contrib-meta">
-              <span>{item.repo}#{item.prNumber}</span>
-              <time datetime={item.date}>{item.date}</time>
-              <span class={`status status-${item.status}`}>{item.status}</span>
-            </div>
-          </div>
-          <div class="contrib-win">{item.win}</div>
-        </li>
+        <ContribRow item={item} hidden={index >= 15} />
       ))
     }
   </ul>
@@ -175,62 +109,39 @@ const jsonLd = {
     <div class="pagination-controls" id="pagination-controls"></div>
   </nav>
 
-  {
-    sponsors.length > 0 && (
-      <section class="backers" aria-labelledby="backers-heading">
-        <div class="backers-head">
-          <h2 id="backers-heading" class="section-heading">
-            Supported by
-          </h2>
-        </div>
-        <ul class="backer-grid">
-          {sponsors.map((sponsor) => (
-            <li>
-              <a
-                href={sponsor.url}
-                class="backer-item"
-                target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
-              >
-                <img
-                  src={sponsor.avatarUrl}
-                  alt={sponsor.name}
-                  width="28"
-                  height="28"
-                  class="backer-logo"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="backer-text">
-                  <span class="backer-name">{sponsor.name}</span>
-                  <span class="backer-note">{sponsor.note}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+  <Backers />
 
   <script>
     const PAGE_SIZE = 15;
-    const projectButtons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const projectLinks = document.querySelectorAll<HTMLAnchorElement>(".filter-btn");
     const rows = Array.from(document.querySelectorAll<HTMLElement>(".contrib-row"));
     const filtersEl = document.getElementById("filters");
     const paginationEl = document.getElementById("pagination");
     const paginationInfoEl = document.getElementById("pagination-info");
     const paginationControlsEl = document.getElementById("pagination-controls");
 
-    let activeProject = "all";
-    let activeSlug = "all";
+    // Redirect legacy ?project=<slug> query links to their canonical static page.
+    const params = new URLSearchParams(window.location.search);
+    const paramProject = params.get("project")?.toLowerCase();
+    if (paramProject && paramProject !== "all") {
+      for (const link of projectLinks) {
+        if (link.dataset.slug?.toLowerCase() === paramProject) {
+          window.location.replace(link.href);
+          break;
+        }
+      }
+    }
+
     let currentPage = 1;
+    const paramPage = Number.parseInt(params.get("page") ?? "", 10);
+    if (Number.isFinite(paramPage) && paramPage > 1) {
+      currentPage = paramPage;
+    }
 
     function syncUrl() {
-      const params = new URLSearchParams();
-      if (activeSlug !== "all") params.set("project", activeSlug);
-      if (currentPage > 1) params.set("page", String(currentPage));
-      const query = params.toString();
+      const nextParams = new URLSearchParams();
+      if (currentPage > 1) nextParams.set("page", String(currentPage));
+      const query = nextParams.toString();
       const nextUrl = query
         ? `${window.location.pathname}?${query}`
         : window.location.pathname;
@@ -238,14 +149,7 @@ const jsonLd = {
     }
 
     function render(shouldSyncUrl: boolean, shouldScroll = false) {
-      for (const btn of projectButtons) {
-        btn.setAttribute("aria-pressed", String(btn.dataset.project === activeProject));
-      }
-
-      const matching = rows.filter(
-        (row) => activeProject === "all" || row.dataset.project === activeProject,
-      );
-      const total = matching.length;
+      const total = rows.length;
       const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
       if (currentPage > totalPages) currentPage = totalPages;
       if (currentPage < 1) currentPage = 1;
@@ -253,9 +157,8 @@ const jsonLd = {
       const start = (currentPage - 1) * PAGE_SIZE;
       const end = start + PAGE_SIZE;
 
-      const visibleSet = new Set(matching.slice(start, end));
-      for (const row of rows) {
-        row.hidden = !visibleSet.has(row);
+      for (let i = 0; i < rows.length; i++) {
+        rows[i].hidden = i < start || i >= end;
       }
 
       if (paginationEl && paginationInfoEl && paginationControlsEl) {
@@ -318,35 +221,6 @@ const jsonLd = {
       }
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const paramProject = params.get("project")?.toLowerCase();
-    if (paramProject) {
-      for (const btn of projectButtons) {
-        if (
-          btn.dataset.slug?.toLowerCase() === paramProject ||
-          btn.dataset.project?.toLowerCase() === paramProject
-        ) {
-          activeProject = btn.dataset.project ?? "all";
-          activeSlug = btn.dataset.slug ?? "all";
-          break;
-        }
-      }
-    }
-
-    const paramPage = Number.parseInt(params.get("page") ?? "", 10);
-    if (Number.isFinite(paramPage) && paramPage > 1) {
-      currentPage = paramPage;
-    }
-
     render(false);
-
-    for (const btn of projectButtons) {
-      btn.addEventListener("click", () => {
-        activeProject = btn.dataset.project ?? "all";
-        activeSlug = btn.dataset.slug ?? "all";
-        currentPage = 1;
-        render(true);
-      });
-    }
   </script>
 </Layout>
