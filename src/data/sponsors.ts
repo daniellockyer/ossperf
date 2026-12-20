@@ -32,7 +32,7 @@ export const partners: (Supporter & { note: string })[] = [
 // Team, Backer, Supporter and legacy members share one public placement.
 export const sponsors: Supporter[] = [
   {
-    name: "Neon Open Source Treasury",
+    name: "Databricks Neon",
     url: "https://github.com/Neon-Open-Source-Treasury",
     avatarUrl: "https://avatars.githubusercontent.com/u/240764688?s=96&v=4",
   },
@@ -75,5 +75,15 @@ export const sponsors: Supporter[] = [
     name: "Erick Jesus",
     url: "https://github.com/ErickJ3",
     avatarUrl: "https://avatars.githubusercontent.com/u/87315913?s=96&v=4",
+  },
+  {
+    name: "Ido Shamun",
+    url: "https://github.com/idoshamun",
+    avatarUrl: "https://avatars.githubusercontent.com/u/1993245?s=96&v=4",
+  },
+  {
+    name: "Aniket Pawar",
+    url: "https://github.com/Aniket-508",
+    avatarUrl: "https://avatars.githubusercontent.com/u/71957423?s=96&v=4",
   },
 ];
