@@ -25,6 +25,26 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "zstd",
+    repo: "meta/zstd",
+    prNumber: 5223,
+    title: "ldm: extend backwards matches a word at a time",
+    url: "https://github.com/meta/zstd/pull/5223",
+    win: "+7.2% to +19.6% with --long=27",
+    status: "open",
+    date: "2026-12-20",
+  },
+  {
+    project: "zlib-ng",
+    repo: "zlib-ng/zlib-ng",
+    prNumber: 2599,
+    title: "deflate_rle: check 4-byte run with overlapping 16-bit compare",
+    url: "https://github.com/zlib-ng/zlib-ng/pull/2599",
+    win: "1.4–18.4% less Z_RLE time (level 6)",
+    status: "open",
+    date: "2026-12-19",
+  },
+  {
     project: "Git",
     repo: "gitgitgadget/git",
     prNumber: 2377,
@@ -101,7 +121,7 @@ export const contributions: Contribution[] = [
     title: "zlib: reuse native handles in sync convenience calls",
     url: "https://github.com/nodejs/node/pull/68248",
     win: "4.21× inflateSync / 2.23× deflateSync",
-    status: "open",
+    status: "merged",
     date: "2026-12-13",
   },
   {
