@@ -1,41 +1,64 @@
 ---
-import { sponsors } from "../data/sponsors";
+import { companies, corporateTiers, partners, sponsors } from "../data/sponsors";
+
+const groups = [
+  { heading: null, members: sponsors },
+  { heading: "Infrastructure partners", members: partners },
+];
+const rel = "nofollow sponsored noopener noreferrer";
 ---
 
 {
-  sponsors.length > 0 && (
+  companies.length + sponsors.length + partners.length > 0 && (
     <section class="backers" aria-labelledby="backers-heading">
       <div class="backers-head">
         <h2 id="backers-heading" class="section-heading">
           Supported by
         </h2>
+        <a href="https://github.com/sponsors/daniellockyer" target="_blank" rel={rel}>
+          Become a sponsor <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <ul class="backer-grid">
-        {sponsors.map((backer) => (
-          <li>
-            <a
-              href={backer.url}
-              class="backer-item"
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
-            >
-              <img
-                src={backer.avatarUrl}
-                alt={backer.name}
-                width="28"
-                height="28"
-                class="backer-logo"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="backer-text">
-                <span class="backer-name">{backer.name}</span>
-                <span class="backer-note">{backer.note}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {corporateTiers.map((tier) => {
+        const members = companies.filter((company) => company.tier === tier);
+        return members.length > 0 && (
+          <ul class={`backer-grid backer-brands backer-${tier}`}>
+            {members.map(({ name, url, logoUrl }) => (
+              <li>
+                <a class="backer-item" href={url} target="_blank" rel={rel}>
+                  <img src={logoUrl} alt={name} loading="lazy" decoding="async" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        );
+      })}
+      {groups.map(({ heading, members }) => members.length > 0 && (
+        <>
+          {heading && <h3 class="section-heading">{heading}</h3>}
+          <ul class="backer-grid">
+            {members.map((backer) => (
+              <li>
+                <a href={backer.url} class="backer-item" target="_blank" rel={rel}>
+                  <img
+                    src={backer.avatarUrl}
+                    alt=""
+                    width="28"
+                    height="28"
+                    class="backer-logo"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="backer-text">
+                    <span class="backer-name">{backer.name}</span>
+                    {"note" in backer && <span class="backer-note">{backer.note}</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
     </section>
   )
 }

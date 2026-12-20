@@ -252,7 +252,18 @@ h1 {
 }
 
 .backers-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin-bottom: 0.9rem;
+  font: 0.8125rem var(--font-mono);
+  color: var(--accent);
+}
+
+.backers h3 {
+  margin: 2rem 0 0.9rem;
 }
 
 .section-heading {
@@ -267,7 +278,7 @@ h1 {
 
 .backer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
   gap: 0.65rem;
   list-style: none;
   padding: 0;
@@ -286,6 +297,34 @@ h1 {
 
 .backer-item:hover {
   border-color: var(--accent);
+}
+
+.backer-platinum { --columns: 1; --logo-height: 6rem; }
+.backer-gold { --columns: 2; --logo-height: 4.5rem; }
+.backer-silver { --columns: 3; --logo-height: 3.25rem; }
+.backer-company { --columns: 4; --logo-height: 2.5rem; }
+
+.backer-brands {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.backer-brands .backer-item {
+  justify-content: center;
+  background: #fefefe;
+  padding: calc(var(--logo-height) / 2) 1rem;
+}
+
+.backer-brands img {
+  width: 100%;
+  max-width: calc(var(--logo-height) * 4);
+  height: var(--logo-height);
+  object-fit: contain;
+}
+
+@media (max-width: 680px) {
+  .backer-gold { --columns: 1; }
+  .backer-silver, .backer-company { --columns: 2; }
 }
 
 .backer-logo {
