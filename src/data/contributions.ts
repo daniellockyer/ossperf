@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "CI & Tooling",
+    repo: "actions/runner",
+    prNumber: 4957,
+    title: "Use NonBacktracking regex engine with fail-closed timeout in RegexSecret",
+    url: "https://github.com/actions/runner/pull/4957",
+    win: "26,021× faster masking (100k repeated characters)",
+    status: "open",
+    date: "2026-12-21",
+  },
+  {
     project: "zstd",
     repo: "meta/zstd",
     prNumber: 5223,
