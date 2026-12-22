@@ -25,6 +25,26 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "Node.js",
+    repo: "nodejs/node",
+    prNumber: 68535,
+    title: "build: enable 64-bit deflate optimizations on x64",
+    url: "https://github.com/nodejs/node/pull/68535",
+    win: "+2.2–13.1% gzipSync throughput (Linux x64)",
+    status: "open",
+    date: "2026-12-22",
+  },
+  {
+    project: "Node.js",
+    repo: "nodejs/node",
+    prNumber: 68509,
+    title: "console: avoid allocating a once wrapper on every write",
+    url: "https://github.com/nodejs/node/pull/68509",
+    win: "+3.62–24.86% console throughput",
+    status: "open",
+    date: "2026-12-22",
+  },
+  {
     project: "Git",
     repo: "gitgitgadget/git",
     prNumber: 2392,
@@ -91,7 +111,7 @@ export const contributions: Contribution[] = [
     title: "deflate_rle: check 4-byte run with overlapping 16-bit compare",
     url: "https://github.com/zlib-ng/zlib-ng/pull/2599",
     win: "1.4–18.4% less Z_RLE time (level 6)",
-    status: "open",
+    status: "merged",
     date: "2026-12-19",
   },
   {
