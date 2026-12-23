@@ -1,0 +1,164 @@
+---
+import { highlights } from "../data/highlights";
+
+interface Props { project?: string }
+const { project } = Astro.props;
+const posts = highlights.filter(({ item }) => !project || item.project === project);
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+---
+
+{posts.length > 0 && (
+  <section class="highlights" aria-labelledby="highlights-heading">
+    <header>
+      <h2 class="section-heading" id="highlights-heading">Highlights</h2>
+      <div class="controls" hidden>
+        <button aria-label="Previous highlight">←</button>
+        <button aria-label="Next highlight">→</button>
+      </div>
+    </header>
+    <ul class="reel">
+      {posts.map(({ id, date, item, url, text, alt }) => (
+        <li>
+          <a class="preview" href={`/highlights/${id}.webp`} aria-label={`Expand ${item.project} #${item.prNumber} highlight`}>
+            <img src={`/highlights/${id}-small.webp`} alt={alt} loading="lazy" />
+          </a>
+          <div class="caption">
+            <a class="excerpt" href={url} target="_blank" rel="noopener noreferrer">{text}</a>
+            <div class="meta">
+              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.project} #{item.prNumber}</a>
+              <time datetime={date}>{dateFormat.format(new Date(date))}</time>
+              <a href={url} aria-label={`Read ${item.project} #${item.prNumber} on X`} target="_blank" rel="noopener noreferrer">𝕏 ↗</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <dialog aria-label="Highlight">
+      <form method="dialog"><button aria-label="Close highlight">×</button></form>
+      <img alt="" />
+      <p></p>
+      <a target="_blank" rel="noopener noreferrer">Read on 𝕏 ↗</a>
+    </dialog>
+  </section>
+)}
+
+<script>
+  for (const section of document.querySelectorAll(".highlights")) {
+    const reel = section.querySelector("ul")!;
+    const controls = section.querySelector<HTMLElement>(".controls")!;
+    const [prev, next] = controls.querySelectorAll("button");
+    const update = () => {
+      const end = reel.scrollWidth - reel.clientWidth;
+      controls.hidden = end <= 1;
+      prev.disabled = reel.scrollLeft <= 1;
+      next.disabled = reel.scrollLeft >= end - 1;
+    };
+    new ResizeObserver(update).observe(reel);
+    reel.addEventListener("scroll", update);
+    for (const button of [prev, next]) {
+      button.onclick = () => {
+        const step = reel.children[1].getBoundingClientRect().left - reel.children[0].getBoundingClientRect().left;
+        reel.scrollBy({ left: button === prev ? -step : step });
+      };
+    }
+
+    const dialog = section.querySelector("dialog")!;
+    for (const preview of reel.querySelectorAll<HTMLAnchorElement>(".preview")) {
+      preview.onclick = (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || !dialog.showModal) return;
+        event.preventDefault();
+        const excerpt = preview.parentElement!.querySelector<HTMLAnchorElement>(".excerpt")!;
+        const image = dialog.querySelector("img")!;
+        image.src = preview.href;
+        image.alt = preview.querySelector("img")!.alt;
+        dialog.querySelector("p")!.textContent = excerpt.textContent;
+        dialog.querySelector("a")!.href = excerpt.href;
+        dialog.showModal();
+      };
+    }
+    dialog.onclick = (event) => {
+      if (event.target === dialog) dialog.close();
+    };
+  }
+</script>
+
+<style>
+  .highlights { margin-bottom: 2rem; }
+  header, .meta { display: flex; align-items: center; justify-content: space-between; }
+  header { min-height: 2rem; margin-bottom: .6rem; }
+  button {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 1rem;
+    width: 2.2rem;
+    height: 2rem;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .35; cursor: default; }
+  button:hover:enabled { border-color: var(--text); }
+  .reel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 1.5rem) / 3);
+    gap: .75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .reel { scroll-behavior: smooth; }
+  }
+  li { border: 1px solid var(--line); scroll-snap-align: start; min-width: 0; }
+  .preview { display: block; cursor: zoom-in; }
+  .preview:focus-visible { outline-offset: -3px; }
+  img { display: block; width: 100%; object-fit: contain; }
+  .preview img { aspect-ratio: 16/9; background: #f7f7f7; }
+  .caption { padding: .8rem; }
+  .excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    height: 4.2em;
+    font-size: .875rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .meta {
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .8rem;
+    color: var(--text-muted);
+    font: .75rem var(--font-mono);
+  }
+  .meta a:first-child, dialog a { color: var(--accent); }
+  dialog {
+    background: var(--bg);
+    color: var(--text);
+    width: min(94vw, 52rem);
+    padding: 1rem;
+    border: 1px solid var(--line);
+    font-size: .9rem;
+  }
+  dialog::backdrop { background: #000a; }
+  dialog img { max-height: 55vh; }
+  dialog p { white-space: pre-line; }
+  form { text-align: right; margin-bottom: .5rem; }
+  @media (max-width: 820px) {
+    .reel { grid-auto-columns: calc((100% - .75rem) / 2); }
+  }
+  @media (max-width: 580px) {
+    .reel { grid-auto-columns: 90%; }
+  }
+  .reel:has(li:only-child) { grid-auto-columns: 100%; }
+  @media (min-width: 581px) {
+    li:only-child { display: grid; grid-template-columns: 32% 1fr; align-items: center; }
+    li:only-child .excerpt { display: block; height: auto; }
+  }
+</style>

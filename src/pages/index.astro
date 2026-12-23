@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ProjectTabs from "../components/ProjectTabs.astro";
 import ContribRow from "../components/ContribRow.astro";
 import Backers from "../components/Backers.astro";
+import Highlights from "../components/Highlights.astro";
 import { contributions } from "../data/contributions";
 import {
   buildPersonSchema,
@@ -88,6 +89,7 @@ const jsonLd = {
     </div>
   </section>
 
+  <Highlights />
   <ProjectTabs
     projects={projects}
     totalCount={stats.totalCount}
