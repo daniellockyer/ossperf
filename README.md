@@ -20,3 +20,7 @@ bun run build
 ## Adding Contributions
 
 Edit `src/data/contributions.ts` and push to `main` to deploy automatically via GitHub Actions.
+
+## License
+
+The site code is licensed under the [MIT License](LICENSE). Third-party fonts and logos remain subject to their respective licenses.
