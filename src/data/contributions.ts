@@ -27,6 +27,16 @@ export const contributions: Contribution[] = [
   {
     project: "Buildkite",
     repo: "buildkite/agent",
+    prNumber: 4894,
+    title: "Avoid peak-sized allocations when job logs quiet down",
+    url: "https://github.com/buildkite/agent/pull/4894",
+    win: "7.57× faster log buffering / 94% fewer bytes allocated (1 MiB burst then 31 × 4 KiB)",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
     prNumber: 4893,
     title: "Reuse a read buffer when resolving multi-file cache keys",
     url: "https://github.com/buildkite/agent/pull/4893",
