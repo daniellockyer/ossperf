@@ -4,7 +4,7 @@ import { renderOgPng } from "../lib/og";
 import { formatRepoCount, getSiteStats } from "../lib/projects";
 
 const FEATURED_URLS = [
-  "https://github.com/lz4/lz4/pull/2311",
+  "https://github.com/zlib-ng/zlib-ng/pull/2599",
   "https://github.com/nodejs/node/pull/68248",
   "https://github.com/open-telemetry/opentelemetry-js/pull/6516",
 ];

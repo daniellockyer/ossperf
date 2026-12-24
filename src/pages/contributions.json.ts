@@ -1,10 +1,9 @@
 import type { APIRoute } from "astro";
 import { contributions } from "../data/contributions";
+import { getSiteStats } from "../lib/projects";
 
 export const GET: APIRoute = () => {
-  const mergedCount = contributions.filter((c) => c.status === "merged").length;
-  const openCount = contributions.filter((c) => c.status === "open").length;
-  const repos = Array.from(new Set(contributions.map((c) => c.repo)));
+  const { mergedCount, openCount, closedCount, repoCount } = getSiteStats();
   const projects = Array.from(new Set(contributions.map((c) => c.project)));
 
   const payload = {
@@ -20,7 +19,8 @@ export const GET: APIRoute = () => {
       total: contributions.length,
       merged: mergedCount,
       open: openCount,
-      repositories: repos.length,
+      closed: closedCount,
+      repositories: repoCount,
       projects,
     },
     contributions,

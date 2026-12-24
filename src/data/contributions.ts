@@ -1,4 +1,4 @@
-export type ContributionStatus = "merged" | "open";
+export type ContributionStatus = "merged" | "open" | "closed";
 
 export interface Contribution {
   /** Short project group used for filtering. */
@@ -24,6 +24,56 @@ export interface Contribution {
  */
 export const contributions: Contribution[] = [
   // December 2026
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
+    prNumber: 4893,
+    title: "Reuse a read buffer when resolving multi-file cache keys",
+    url: "https://github.com/buildkite/agent/pull/4893",
+    win: "1.14–1.37× faster / 93–95% fewer bytes allocated",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
+    prNumber: 4892,
+    title: "Reuse a checksum buffer per artifact collection worker",
+    url: "https://github.com/buildkite/agent/pull/4892",
+    win: "1.48–1.67× faster local collection (1 KiB files)",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
+    prNumber: 4891,
+    title: "Reuse a copy buffer across ZIP entries when building cache archives",
+    url: "https://github.com/buildkite/agent/pull/4891",
+    win: "1.30–1.36× faster ZIP builds (1 KB files)",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
+    prNumber: 4890,
+    title: "Speed up log timestamping by scanning for line breaks directly",
+    url: "https://github.com/buildkite/agent/pull/4890",
+    win: "3.3–11.6× faster log timestamping",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "simdjson",
+    repo: "simdjson/simdjson",
+    prNumber: 3284,
+    title: "dom: write integers directly into the serialization buffer",
+    url: "https://github.com/simdjson/simdjson/pull/3284",
+    win: "+48.4–114% integer serialization throughput",
+    status: "open",
+    date: "2026-12-23",
+  },
   {
     project: "Node.js",
     repo: "nodejs/node",
@@ -131,7 +181,7 @@ export const contributions: Contribution[] = [
     title: "lz4, lz4hc: add fast path for inputs < LZ4_minLength in one-shot APIs",
     url: "https://github.com/lz4/lz4/pull/2311",
     win: "18–31× default / 662–1594× HC (0–12 B)",
-    status: "open",
+    status: "closed",
     date: "2026-12-18",
   },
   {

@@ -1,23 +1,33 @@
 import { contributions, type Contribution } from "../data/contributions";
 
-export interface ProjectInfo {
+interface StatusCounts {
+  mergedCount: number;
+  openCount: number;
+  closedCount: number;
+}
+
+function countStatuses(items: Contribution[]): StatusCounts {
+  return {
+    mergedCount: items.filter((c) => c.status === "merged").length,
+    openCount: items.filter((c) => c.status === "open").length,
+    closedCount: items.filter((c) => c.status === "closed").length,
+  };
+}
+
+export interface ProjectInfo extends StatusCounts {
   name: string;
   slug: string;
   path: string;
   ogImagePath: string;
   contributions: Contribution[];
   count: number;
-  mergedCount: number;
-  openCount: number;
   repoCount: number;
   repos: string[];
   latestDate: string;
 }
 
-export interface SiteStats {
+export interface SiteStats extends StatusCounts {
   totalCount: number;
-  mergedCount: number;
-  openCount: number;
   repoCount: number;
   latestDate: string;
 }
@@ -34,15 +44,12 @@ export function formatRepoCount(count: number): string {
 }
 
 export function getSiteStats(): SiteStats {
-  const mergedCount = contributions.filter((c) => c.status === "merged").length;
-  const openCount = contributions.length - mergedCount;
   const repoCount = new Set(contributions.map((c) => c.repo)).size;
   const latestDate = contributions[0]?.date ?? "";
 
   return {
     totalCount: contributions.length,
-    mergedCount,
-    openCount,
+    ...countStatuses(contributions),
     repoCount,
     latestDate,
   };
@@ -63,7 +70,6 @@ export function getProjects(): ProjectInfo[] {
     .sort((a, b) => b[1].length - a[1].length)
     .map(([name, items]) => {
       const slug = slugifyProject(name);
-      const mergedCount = items.filter((c) => c.status === "merged").length;
       const repos = Array.from(new Set(items.map((c) => c.repo)));
       return {
         name,
@@ -72,8 +78,7 @@ export function getProjects(): ProjectInfo[] {
         ogImagePath: `/og/${slug}.png`,
         contributions: items,
         count: items.length,
-        mergedCount,
-        openCount: items.length - mergedCount,
+        ...countStatuses(items),
         repoCount: repos.length,
         repos,
         latestDate: items[0]?.date ?? "",

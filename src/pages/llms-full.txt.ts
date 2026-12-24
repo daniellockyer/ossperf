@@ -1,11 +1,9 @@
 import type { APIRoute } from "astro";
 import { contributions } from "../data/contributions";
+import { getSiteStats } from "../lib/projects";
 
 export const GET: APIRoute = () => {
-  const mergedCount = contributions.filter((c) => c.status === "merged").length;
-  const openCount = contributions.filter((c) => c.status === "open").length;
-  const repoCount = new Set(contributions.map((c) => c.repo)).size;
-  const latestDate = contributions[0]?.date ?? "";
+  const { mergedCount, openCount, closedCount, repoCount, latestDate } = getSiteStats();
 
   const lines = contributions.map(
     (c) =>
@@ -18,7 +16,7 @@ export const GET: APIRoute = () => {
 
 - **Website:** https://ossperf.com/
 - **Author:** Daniel Lockyer (https://daniellockyer.com | https://github.com/daniellockyer | https://x.com/daniellockyer)
-- **Summary:** ${contributions.length} PRs (${mergedCount} merged, ${openCount} open) across ${repoCount} repositories
+- **Summary:** ${contributions.length} PRs (${mergedCount} merged, ${openCount} open, ${closedCount} closed without merging) across ${repoCount} repositories
 - **Last updated:** ${latestDate}
 
 ## All Contributions (Newest First)

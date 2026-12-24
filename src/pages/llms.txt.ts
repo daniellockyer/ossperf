@@ -3,7 +3,7 @@ import { contributions } from "../data/contributions";
 import { getProjects, getSiteStats } from "../lib/projects";
 
 export const GET: APIRoute = () => {
-  const { mergedCount, openCount, repoCount, latestDate } = getSiteStats();
+  const { mergedCount, openCount, closedCount, repoCount, latestDate } = getSiteStats();
   const projects = getProjects();
 
   const projectSummary = projects
@@ -37,7 +37,7 @@ export const GET: APIRoute = () => {
 ossperf.com is a running ledger of upstream pull requests focused on CPU profiling, hot-path optimization, memory/allocation reduction, SQL/N+1 elimination, bundle size, and CI/build speed across major open-source runtimes, compilers, and web applications.
 
 - **Author:** Daniel Lockyer (https://daniellockyer.com, https://github.com/daniellockyer, https://x.com/daniellockyer)
-- **Tracked contributions:** ${contributions.length} PRs (${mergedCount} merged, ${openCount} open) across ${repoCount} repositories
+- **Tracked contributions:** ${contributions.length} PRs (${mergedCount} merged, ${openCount} open, ${closedCount} closed without merging) across ${repoCount} repositories
 - **Last updated:** ${latestDate}
 
 ## Breakdown by Project
