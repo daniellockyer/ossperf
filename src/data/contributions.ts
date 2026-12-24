@@ -27,6 +27,16 @@ export const contributions: Contribution[] = [
   {
     project: "Buildkite",
     repo: "buildkite/agent",
+    prNumber: 4899,
+    title: "Reuse formatted timestamps across job log lines in the same write",
+    url: "https://github.com/buildkite/agent/pull/4899",
+    win: "26–61% less CPU time for local multiline log processing",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
     prNumber: 4898,
     title: "Speed up timestamping plain logs by skipping ANSI parsing",
     url: "https://github.com/buildkite/agent/pull/4898",
