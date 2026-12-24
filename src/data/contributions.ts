@@ -27,6 +27,16 @@ export const contributions: Contribution[] = [
   {
     project: "Buildkite",
     repo: "buildkite/agent",
+    prNumber: 4898,
+    title: "Speed up timestamping plain logs by skipping ANSI parsing",
+    url: "https://github.com/buildkite/agent/pull/4898",
+    win: "1.59× for 5,000 plain lines / 14.38× for one 4 KiB line",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "Buildkite",
+    repo: "buildkite/agent",
     prNumber: 4894,
     title: "Avoid peak-sized allocations when job logs quiet down",
     url: "https://github.com/buildkite/agent/pull/4894",
@@ -71,7 +81,7 @@ export const contributions: Contribution[] = [
     title: "Speed up log timestamping by scanning for line breaks directly",
     url: "https://github.com/buildkite/agent/pull/4890",
     win: "3.3–11.6× faster log timestamping",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
