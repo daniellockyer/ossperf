@@ -31,7 +31,7 @@ export const contributions: Contribution[] = [
     title: "Avoid peak-sized allocations when job logs quiet down",
     url: "https://github.com/buildkite/agent/pull/4894",
     win: "7.57× faster log buffering / 94% fewer bytes allocated (1 MiB burst then 31 × 4 KiB)",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
@@ -41,7 +41,7 @@ export const contributions: Contribution[] = [
     title: "Reuse a read buffer when resolving multi-file cache keys",
     url: "https://github.com/buildkite/agent/pull/4893",
     win: "1.14–1.37× faster / 93–95% fewer bytes allocated",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
@@ -51,7 +51,7 @@ export const contributions: Contribution[] = [
     title: "Reuse a checksum buffer per artifact collection worker",
     url: "https://github.com/buildkite/agent/pull/4892",
     win: "1.48–1.67× faster local collection (1 KiB files)",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
@@ -61,7 +61,7 @@ export const contributions: Contribution[] = [
     title: "Reuse a copy buffer across ZIP entries when building cache archives",
     url: "https://github.com/buildkite/agent/pull/4891",
     win: "1.30–1.36× faster ZIP builds (1 KB files)",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
