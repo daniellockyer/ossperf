@@ -25,13 +25,23 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "GitHub Linguist",
+    repo: "github-linguist/linguist",
+    prNumber: 8439,
+    title: "Avoid redundant hash lookups when scoring language candidates",
+    url: "https://github.com/github-linguist/linguist/pull/8439",
+    win: "7.4–7.6% less CPU time in Classifier.similarity",
+    status: "open",
+    date: "2026-12-25",
+  },
+  {
     project: "CI & Tooling",
     repo: "actions/actions-runner-controller",
     prNumber: 4787,
     title: "Avoid matching entire workflow log lines to extract job timing metrics",
     url: "https://github.com/actions/actions-runner-controller/pull/4787",
     win: "120.5–121.5 ms → 23.8 ms parsing 100k synthetic log lines",
-    status: "open",
+    status: "closed",
     date: "2026-12-25",
   },
   {
