@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "Buildkite",
+    repo: "buildkite/agent",
+    prNumber: 4909,
+    title: "Speed up log redaction by skipping bytes that cannot start or continue a match",
+    url: "https://github.com/buildkite/agent/pull/4909",
+    win: "1.65× faster redaction on npm logs / 1.36× on 5,000 plain lines",
+    status: "open",
+    date: "2026-12-25",
+  },
+  {
     project: "GitHub Linguist",
     repo: "github-linguist/linguist",
     prNumber: 8440,
@@ -391,7 +401,7 @@ export const contributions: Contribution[] = [
     title: "[IR] Cache per-pass dead passes and analysis impls in FPPassManager",
     url: "https://github.com/llvm/llvm-project/pull/251998",
     win: "−1.06% retired instructions",
-    status: "open",
+    status: "closed",
     date: "2026-12-13",
   },
   {
