@@ -25,6 +25,36 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "GitHub Linguist",
+    repo: "github-linguist/linguist",
+    prNumber: 8433,
+    title: "Index language heuristics by filename suffix",
+    url: "https://github.com/github-linguist/linguist/pull/8433",
+    win: "37.2% less time in heuristics / 10.3% less detection time for files ≤ 4 KiB",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "CI & Tooling",
+    repo: "actions/actions-runner-controller",
+    prNumber: 4786,
+    title: "Compute the owner indexer API version once at registration",
+    url: "https://github.com/actions/actions-runner-controller/pull/4786",
+    win: "55.6–88.9% less time per owner index callback",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
+    project: "GitHub Linguist",
+    repo: "github-linguist/linguist",
+    prNumber: 8432,
+    title: "Avoid repeated set copies when computing inverse class frequencies",
+    url: "https://github.com/github-linguist/linguist/pull/8432",
+    win: "54.3% less time / 95.8% fewer objects allocated",
+    status: "open",
+    date: "2026-12-24",
+  },
+  {
     project: "Buildkite",
     repo: "buildkite/agent",
     prNumber: 4899,
@@ -111,7 +141,7 @@ export const contributions: Contribution[] = [
     title: "build: enable 64-bit deflate optimizations on x64",
     url: "https://github.com/nodejs/node/pull/68535",
     win: "+2.2–13.1% gzipSync throughput (Linux x64)",
-    status: "open",
+    status: "merged",
     date: "2026-12-22",
   },
   {
