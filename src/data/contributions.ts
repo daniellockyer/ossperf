@@ -27,6 +27,16 @@ export const contributions: Contribution[] = [
   {
     project: "GitHub Linguist",
     repo: "github-linguist/linguist",
+    prNumber: 8440,
+    title: "Avoid splitting entire files for generated code header checks",
+    url: "https://github.com/github-linguist/linguist/pull/8440",
+    win: "49.5% less time on the Go source tree / 92.9% less on 42 Ruby and Go files ≥64 KiB",
+    status: "open",
+    date: "2026-12-25",
+  },
+  {
+    project: "GitHub Linguist",
+    repo: "github-linguist/linguist",
     prNumber: 8439,
     title: "Avoid redundant hash lookups when scoring language candidates",
     url: "https://github.com/github-linguist/linguist/pull/8439",
