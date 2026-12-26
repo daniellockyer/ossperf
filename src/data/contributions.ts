@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "etcd",
+    repo: "etcd-io/etcd",
+    prNumber: 23216,
+    title: "txn: reserve trace steps for batched puts",
+    url: "https://github.com/etcd-io/etcd/pull/23216",
+    win: "3.81% higher throughput / 18.34% fewer bytes allocated per key (128 PUTs per transaction, single member)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
     project: "Node.js",
     repo: "nodejs/node",
     prNumber: 68617,
@@ -411,7 +421,7 @@ export const contributions: Contribution[] = [
     title: "dom: write integers directly into the serialization buffer",
     url: "https://github.com/simdjson/simdjson/pull/3284",
     win: "+48.4–114% integer serialization throughput",
-    status: "open",
+    status: "merged",
     date: "2026-12-23",
   },
   {
