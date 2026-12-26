@@ -31,6 +31,7 @@ export const partners: (Supporter & { note: string })[] = [
 
 // Team, Backer, Supporter and legacy members share one public placement.
 export const sponsors: Supporter[] = [
+  // Companies
   {
     name: "VictoriaMetrics",
     url: "https://github.com/VictoriaMetrics",
@@ -41,6 +42,27 @@ export const sponsors: Supporter[] = [
     url: "https://github.com/Neon-Open-Source-Treasury",
     avatarUrl: "https://avatars.githubusercontent.com/u/240764688?s=96&v=4",
   },
+  {
+    name: "Coreload",
+    url: "https://github.com/coreloadhq",
+    avatarUrl: "https://avatars.githubusercontent.com/u/347063220?s=96&v=4",
+  },
+  {
+    name: "HTML/CSS to Image API",
+    url: "https://github.com/htmlcsstoimage",
+    avatarUrl: "https://avatars.githubusercontent.com/u/44075716?s=96&v=4",
+  },
+  {
+    name: "Unkey",
+    url: "https://github.com/unkeyed",
+    avatarUrl: "https://avatars.githubusercontent.com/u/138932600?s=96&v=4",
+  },
+  {
+    name: "Notra",
+    url: "https://github.com/usenotra",
+    avatarUrl: "https://avatars.githubusercontent.com/u/250950776?s=96&v=4",
+  },
+  // Individuals
   {
     name: "andy tran",
     url: "https://github.com/aatran14",
@@ -62,21 +84,6 @@ export const sponsors: Supporter[] = [
     avatarUrl: "https://avatars.githubusercontent.com/u/187523093?s=96&v=4",
   },
   {
-    name: "Coreload",
-    url: "https://github.com/coreloadhq",
-    avatarUrl: "https://avatars.githubusercontent.com/u/347063220?s=96&v=4",
-  },
-  {
-    name: "HTML/CSS to Image API",
-    url: "https://github.com/htmlcsstoimage",
-    avatarUrl: "https://avatars.githubusercontent.com/u/44075716?s=96&v=4",
-  },
-  {
-    name: "Unkey",
-    url: "https://github.com/unkeyed",
-    avatarUrl: "https://avatars.githubusercontent.com/u/138932600?s=96&v=4",
-  },
-  {
     name: "Erick Jesus",
     url: "https://github.com/ErickJ3",
     avatarUrl: "https://avatars.githubusercontent.com/u/87315913?s=96&v=4",
@@ -95,10 +102,5 @@ export const sponsors: Supporter[] = [
     name: "Parth Jadhav",
     url: "https://github.com/ParthJadhav",
     avatarUrl: "https://avatars.githubusercontent.com/u/42001064?s=96&v=4",
-  },
-  {
-    name: "Notra",
-    url: "https://github.com/usenotra",
-    avatarUrl: "https://avatars.githubusercontent.com/u/250950776?s=96&v=4",
   },
 ];
