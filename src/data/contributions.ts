@@ -26,6 +26,16 @@ export const contributions: Contribution[] = [
   // December 2026
   {
     project: "Kubernetes",
+    repo: "kubernetes-sigs/azurefile-csi-driver",
+    prNumber: 3583,
+    title: "perf: skip mount enumeration for already detected mounts",
+    url: "https://github.com/kubernetes-sigs/azurefile-csi-driver/pull/3583",
+    win: "63.5% lower republish latency by default / 96% lower with 500 extra bind mounts",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
+    project: "Kubernetes",
     repo: "kubernetes-sigs/azuredisk-csi-driver",
     prNumber: 4088,
     title: "perf: avoid a duplicate Azure disk GET in ControllerExpandVolume",
