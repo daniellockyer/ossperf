@@ -25,6 +25,26 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "workerd",
+    repo: "cloudflare/workerd",
+    prNumber: 9120,
+    title: "Enable 64-bit deflate match comparisons on x64 and arm64",
+    url: "https://github.com/cloudflare/workerd/pull/9120",
+    win: "6.4–9.0% higher compression throughput on five JS/TS inputs (standalone zlib, Linux x64, level 6)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
+    project: "Kubernetes",
+    repo: "kubernetes-sigs/gcp-compute-persistent-disk-csi-driver",
+    prNumber: 2540,
+    title: "Honor context cancellation during GCE operation and attachment backoff",
+    url: "https://github.com/kubernetes-sigs/gcp-compute-persistent-disk-csi-driver/pull/2540",
+    win: "Interrupt retry delays on cancellation (up to 2 min for GCE operations or 5 s for disk attachments)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
     project: "Kubernetes",
     repo: "kubernetes-sigs/gcp-compute-persistent-disk-csi-driver",
     prNumber: 2539,
