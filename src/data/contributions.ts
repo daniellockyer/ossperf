@@ -26,6 +26,16 @@ export const contributions: Contribution[] = [
   // December 2026
   {
     project: "Kubernetes",
+    repo: "kubernetes-sigs/cloud-provider-azure",
+    prNumber: 11568,
+    title: "Compile the public IP resource group regexp once",
+    url: "https://github.com/kubernetes-sigs/cloud-provider-azure/pull/11568",
+    win: "70.26% less time validating public IPs (200 frontends, warm cache)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
+    project: "Kubernetes",
     repo: "kubernetes/kubernetes",
     prNumber: 145392,
     title: "apiserver: reuse watch encoding callbacks by event type",
@@ -171,7 +181,7 @@ export const contributions: Contribution[] = [
     title: "perf: reduce Link and Vary overhead on HTML responses",
     url: "https://github.com/usenotra/agentside/pull/36",
     win: "23.9% less time handling in-memory browser HTML requests",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {

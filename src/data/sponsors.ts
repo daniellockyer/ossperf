@@ -96,4 +96,9 @@ export const sponsors: Supporter[] = [
     url: "https://github.com/ParthJadhav",
     avatarUrl: "https://avatars.githubusercontent.com/u/42001064?s=96&v=4",
   },
+  {
+    name: "Notra",
+    url: "https://github.com/usenotra",
+    avatarUrl: "https://avatars.githubusercontent.com/u/250950776?s=96&v=4",
+  },
 ];
