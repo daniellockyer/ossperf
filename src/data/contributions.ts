@@ -26,6 +26,16 @@ export const contributions: Contribution[] = [
   // December 2026
   {
     project: "Kubernetes",
+    repo: "kubernetes/kubernetes",
+    prNumber: 145392,
+    title: "apiserver: reuse watch encoding callbacks by event type",
+    url: "https://github.com/kubernetes/kubernetes/pull/145392",
+    win: "49.3% less encoding time / 1,007 → 7 allocations per update (1,000 watchers)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
+    project: "Kubernetes",
     repo: "kubernetes-sigs/azurefile-csi-driver",
     prNumber: 3585,
     title: "perf: reuse the sanitized CSI request during log formatting",
