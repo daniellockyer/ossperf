@@ -1,0 +1,68 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Daniel Lockyer",
+    "email": "hi@daniellockyer.com",
+    "description": "I profile open-source software, benchmark improvements and submit patches upstream. Sponsorship funds my independent performance engineering work.",
+    "webpageUrl": {
+      "url": "https://ossperf.com/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "ossperf",
+      "name": "ossperf.com",
+      "description": "A public record of Daniel Lockyer’s performance contributions to open-source projects, with benchmark results and links to the upstream pull requests.",
+      "webpageUrl": {
+        "url": "https://ossperf.com/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/daniellockyer/ossperf",
+        "wellKnown": "https://github.com/daniellockyer/ossperf/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["performance", "benchmarking", "profiling", "developer-tools"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/daniellockyer",
+        "description": "GitHub Sponsors"
+      },
+      {
+        "guid": "buy-me-a-coffee",
+        "type": "payment-provider",
+        "address": "https://buymeacoffee.com/daniellockyer",
+        "description": "Buy Me a Coffee"
+      }
+    ],
+    "plans": [
+      {
+        "guid": "monthly",
+        "status": "active",
+        "name": "Monthly sponsorship",
+        "description": "Choose a tier or a custom amount to support ongoing profiling, benchmarking and upstream patches.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["github-sponsors"]
+      },
+      {
+        "guid": "one-time",
+        "status": "active",
+        "name": "One-time contribution",
+        "description": "Make a one-time contribution to support open-source performance work.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["github-sponsors", "buy-me-a-coffee"]
+      }
+    ]
+  }
+}
