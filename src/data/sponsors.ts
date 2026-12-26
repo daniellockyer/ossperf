@@ -86,4 +86,9 @@ export const sponsors: Supporter[] = [
     url: "https://github.com/Aniket-508",
     avatarUrl: "https://avatars.githubusercontent.com/u/71957423?s=96&v=4",
   },
+  {
+    name: "VictoriaMetrics",
+    url: "https://github.com/VictoriaMetrics",
+    avatarUrl: "https://avatars.githubusercontent.com/u/43720803?s=96&v=4",
+  },
 ];
