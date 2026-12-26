@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "Kubernetes",
+    repo: "kubernetes-sigs/gcp-compute-persistent-disk-csi-driver",
+    prNumber: 2539,
+    title: "Honor context cancellation when polling snapshot and image creation",
+    url: "https://github.com/kubernetes-sigs/gcp-compute-persistent-disk-csi-driver/pull/2539",
+    win: "Release the volume lock on cancellation without waiting for polling timeouts (2 min for snapshots, 5 min for images)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
     project: "etcd",
     repo: "etcd-io/etcd",
     prNumber: 23216,
