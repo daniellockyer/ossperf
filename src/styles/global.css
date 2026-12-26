@@ -81,6 +81,30 @@ a:hover {
 }
 
 /* Header */
+.funding-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 1.5rem;
+  background: #263fa9;
+  color: #fefefe;
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.funding-note a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration-color: currentColor;
+  outline-color: currentColor;
+}
+
+.funding-note a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .site-header {
   padding-top: 1.25rem;
 }
