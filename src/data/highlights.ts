@@ -4,6 +4,19 @@ import { getProjectBySlug } from "../lib/projects";
 // Store the original post text and both WebP sizes in public/highlights/<id>[-small].webp.
 export const highlights = [
   {
+    id: "2136829902032936991",
+    date: "2026-12-26",
+    projectSlug: "kubernetes",
+    alt: "24 Kubernetes ecosystem benchmarks: 12 upstream PRs for the API server and CSI drivers, plus 12 planned changes across Kubernetes, etcd and cloud-provider-azure.",
+    text: `Today's targets (waiting on PR reviews for others):
+
+- Kubernetes, specifically bottlenecks for the cluster limits
+- etcd throughput and recovery
+- AWS/Azure CSI drivers for K8s (attaching, detaching, stats)
+
+This is way too much fun 🤩`,
+  },
+  {
     id: "2136765499019063668",
     date: "2026-12-26",
     pr: "nodejs/node#68535",
