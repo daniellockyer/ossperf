@@ -1,7 +1,43 @@
 import { contributions } from "./contributions";
+import { getProjectBySlug } from "../lib/projects";
 
 // Store the original post text and both WebP sizes in public/highlights/<id>[-small].webp.
 export const highlights = [
+  {
+    id: "2136765499019063668",
+    date: "2026-12-26",
+    pr: "nodejs/node#68535",
+    alt: "Node.js gzipSync throughput rose 2.2% to 13.1% across six inputs on Linux x64.",
+    text: `gzip compression in Node.js is now even faster!
+
+Up to 13.1% on x64 by enabling two optimizations via build flags in zlib:
+
+- React DOM: +13.1%
+- Bootstrap CSS: +10.9%
+- Node.js docs: +10.9%
+
+2 line change 🤠`,
+  },
+  {
+    id: "2136446012373819559",
+    date: "2026-12-25",
+    projectSlug: "github-linguist",
+    alt: "Eight GitHub Linguist pull requests covering generated files, language classification and filename extensions.",
+    text: `Opened 8 performance PRs on the github-linguist/linguist repo, which GitHub uses for language detection in files
+
+Some pretty incredible improvements in here, I'll share specifics when they get merged
+
+Happy Christmas! 🎄`,
+  },
+  {
+    id: "2135785757575131289",
+    date: "2026-12-23",
+    pr: "gitgitgadget/git#2389",
+    alt: "git grep -v -c runtime fell from 143.18 ms to 131.97 ms on the Git source tree.",
+    text: `git grep is now ~7.8% faster!
+
+I reduced execution time for inverted searches in git grep by replacing a byte-by-byte loop with memchr(), allowing libc to check multiple bytes in parallel using SIMD`,
+  },
   {
     id: "2135663690586394914",
     date: "2026-12-23",
@@ -59,7 +95,13 @@ You've likely never run pack-objects manually before, but it's called within git
 Let's gooo 🚀`,
   },
 ].map((post) => {
+  const url = `https://x.com/daniellockyer/status/${post.id}`;
+  if (post.projectSlug) {
+    const project = getProjectBySlug(post.projectSlug);
+    if (!project) throw new Error(`Unknown highlight project: ${post.projectSlug}`);
+    return { ...post, url, project: project.name, label: project.name, href: `${project.path}#contrib-list` };
+  }
   const item = contributions.find((c) => `${c.repo}#${c.prNumber}` === post.pr);
   if (!item) throw new Error(`Unknown highlight PR: ${post.pr}`);
-  return { ...post, item, url: `https://x.com/daniellockyer/status/${post.id}` };
+  return { ...post, url, project: item.project, label: `${item.project} #${item.prNumber}`, href: item.url };
 });

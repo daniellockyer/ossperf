@@ -3,7 +3,7 @@ import { highlights } from "../data/highlights";
 
 interface Props { project?: string }
 const { project } = Astro.props;
-const posts = highlights.filter(({ item }) => !project || item.project === project);
+const posts = highlights.filter((post) => !project || post.project === project);
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
@@ -19,17 +19,17 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
       </div>
     </header>
     <ul class="reel">
-      {posts.map(({ id, date, item, url, text, alt }) => (
+      {posts.map(({ id, date, label, href, url, text, alt }) => (
         <li>
-          <a class="preview" href={`/highlights/${id}.webp`} aria-label={`Expand ${item.project} #${item.prNumber} highlight`}>
+          <a class="preview" href={`/highlights/${id}.webp`} aria-label={`Expand ${label} highlight`}>
             <img src={`/highlights/${id}-small.webp`} alt={alt} loading="lazy" />
           </a>
           <div class="caption">
             <a class="excerpt" href={url} target="_blank" rel="noopener noreferrer">{text}</a>
             <div class="meta">
-              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.project} #{item.prNumber}</a>
+              <a href={href} target={href.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer">{label}</a>
               <time datetime={date}>{dateFormat.format(new Date(date))}</time>
-              <a href={url} aria-label={`Read ${item.project} #${item.prNumber} on X`} target="_blank" rel="noopener noreferrer">𝕏 ↗</a>
+              <a href={url} aria-label={`Read ${label} on X`} target="_blank" rel="noopener noreferrer">𝕏 ↗</a>
             </div>
           </div>
         </li>
