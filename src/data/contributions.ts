@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "scriptc",
+    repo: "vercel-labs/scriptc",
+    prNumber: 5797,
+    title: "Enable 64-bit deflate optimizations on x64 and arm64",
+    url: "https://github.com/vercel-labs/scriptc/pull/5797",
+    win: "11.9–12.8% higher gzip throughput on two compiler TypeScript inputs (vendored zlib, Linux x64)",
+    status: "open",
+    date: "2026-12-26",
+  },
+  {
     project: "workerd",
     repo: "cloudflare/workerd",
     prNumber: 9120,
@@ -338,7 +348,7 @@ export const contributions: Contribution[] = [
     project: "GitHub Linguist",
     repo: "github-linguist/linguist",
     prNumber: 8435,
-    title: "Check generic extensions with a single end_with? call",
+    title: "Invoke `end_with?` only once in `Extension.generic?` method",
     url: "https://github.com/github-linguist/linguist/pull/8435",
     win: "52.4% less time in Extension.call / 59.3% fewer objects allocated",
     status: "open",

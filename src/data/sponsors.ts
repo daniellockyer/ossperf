@@ -6,7 +6,14 @@ export const companies: {
   name: string;
   url: string;
   logoUrl: string;
-}[] = [];
+}[] = [
+  {
+    tier: "company",
+    name: "Synteq",
+    url: "https://synteq.com/",
+    logoUrl: "/logos/synteq.svg",
+  },
+];
 
 interface Supporter {
   name: string;
@@ -102,5 +109,10 @@ export const sponsors: Supporter[] = [
     name: "Parth Jadhav",
     url: "https://github.com/ParthJadhav",
     avatarUrl: "https://avatars.githubusercontent.com/u/42001064?s=96&v=4",
+  },
+  {
+    name: "Will Slattum",
+    url: "https://github.com/wrslatz",
+    avatarUrl: "https://avatars.githubusercontent.com/u/20246633?s=96&v=4",
   },
 ];
