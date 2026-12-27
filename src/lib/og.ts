@@ -1,6 +1,6 @@
 import path from "node:path";
 import { Resvg } from "@resvg/resvg-js";
-import type { Contribution } from "../data/contributions";
+import { reviewRef, type Contribution } from "../data/contributions";
 
 export interface OgCardOptions {
   titleLines: [string, string];
@@ -58,7 +58,7 @@ export function renderOgPng({
         Math.floor((1040 - winText.length * 12.8 - 44) / 9.8),
       );
       const leftText = truncate(
-        `${item.repo}#${item.prNumber} — ${item.title}`,
+        `${reviewRef(item)} — ${item.title}`,
         maxLeftChars,
       );
       const divider =

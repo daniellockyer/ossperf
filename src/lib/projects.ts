@@ -21,6 +21,8 @@ export interface ProjectInfo extends StatusCounts {
   ogImagePath: string;
   contributions: Contribution[];
   count: number;
+  reviewLabel: string;
+  reviewShort: string;
   repoCount: number;
   repos: string[];
   latestDate: string;
@@ -71,6 +73,8 @@ export function getProjects(): ProjectInfo[] {
     .map(([name, items]) => {
       const slug = slugifyProject(name);
       const repos = Array.from(new Set(items.map((c) => c.repo)));
+      const gerrit = items.every((c) => c.gerritRepoUrl);
+      const plural = items.length === 1 ? "" : "s";
       return {
         name,
         slug,
@@ -78,6 +82,8 @@ export function getProjects(): ProjectInfo[] {
         ogImagePath: `/og/${slug}.png`,
         contributions: items,
         count: items.length,
+        reviewLabel: (gerrit ? "changelist" : "pull request") + plural,
+        reviewShort: (gerrit ? "CL" : "PR") + plural,
         ...countStatuses(items),
         repoCount: repos.length,
         repos,

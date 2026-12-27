@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { contributions } from "../data/contributions";
+import { contributions, reviewRef } from "../data/contributions";
 import { getSiteStats } from "../lib/projects";
 
 export const GET: APIRoute = () => {
@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
 
   const lines = contributions.map(
     (c) =>
-      `- **${c.date}** | **${c.project}** | [${c.repo}#${c.prNumber}](${c.url}) | \`${c.status}\` | **${c.win}** — ${c.title}`,
+      `- **${c.date}** | **${c.project}** | [${reviewRef(c)}](${c.url}) | \`${c.status}\` | **${c.win}** — ${c.title}`,
   );
 
   const body = `# ossperf.com — Full Contribution Ledger
@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
 
 - **Website:** https://ossperf.com/
 - **Author:** Daniel Lockyer (https://daniellockyer.com | https://github.com/daniellockyer | https://x.com/daniellockyer)
-- **Summary:** ${contributions.length} PRs (${mergedCount} merged, ${openCount} open, ${closedCount} closed without merging) across ${repoCount} repositories
+- **Summary:** ${contributions.length} contributions (${mergedCount} merged, ${openCount} open, ${closedCount} closed without merging) across ${repoCount} repositories
 - **Last updated:** ${latestDate}
 
 ## All Contributions (Newest First)

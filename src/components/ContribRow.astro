@@ -1,5 +1,5 @@
 ---
-import type { Contribution } from "../data/contributions";
+import { reviewRef, type Contribution } from "../data/contributions";
 
 interface Props {
   item: Contribution;
@@ -20,7 +20,7 @@ const { item, hidden = false } = Astro.props;
       {item.title}
     </a>
     <div class="contrib-meta">
-      <span>{item.repo}#{item.prNumber}</span>
+      <span>{reviewRef(item)}</span>
       <time datetime={item.date}>{item.date}</time>
       <span class={`status status-${item.status}`}>{item.status}</span>
     </div>

@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
 
   const png = renderOgPng({
     titleLines: ["Open-source", "performance work."],
-    summary: `${stats.totalCount} PRs · ${stats.mergedCount} merged · ${formatRepoCount(stats.repoCount)}`,
+    summary: `${stats.totalCount} contributions · ${stats.mergedCount} merged · ${formatRepoCount(stats.repoCount)}`,
     rows,
   });
 

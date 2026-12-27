@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { contributions } from "../data/contributions";
+import { contributions, reviewRef } from "../data/contributions";
 
 function escapeXml(value: string): string {
   return value
@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
       const pubDate = new Date(`${c.date}T00:00:00Z`).toUTCString();
       const title = escapeXml(`${c.win} — ${c.title}`);
       const description = escapeXml(
-        `${c.project} (${c.repo}#${c.prNumber}, ${c.status}): ${c.win}. ${c.title}`,
+        `${c.project} (${reviewRef(c)}, ${c.status}): ${c.win}. ${c.title}`,
       );
       const link = escapeXml(c.url);
       return `    <item>

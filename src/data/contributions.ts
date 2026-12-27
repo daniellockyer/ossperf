@@ -3,15 +3,17 @@ export type ContributionStatus = "merged" | "open" | "closed";
 export interface Contribution {
   /** Short project group used for filtering. */
   project: string;
-  /** Full GitHub repository in owner/name format. */
+  /** Repository path on the upstream host. */
   repo: string;
-  /** Pull request number. */
+  /** Canonical source URL for changes reviewed on Gerrit instead of GitHub. */
+  gerritRepoUrl?: string;
+  /** Pull request or Gerrit change number. */
   prNumber: number;
   /** Pull request title or concise description. */
   title: string;
-  /** Link to the upstream pull request. */
+  /** Link to the upstream review. */
   url: string;
-  /** Headline benchmark win reported in the PR. */
+  /** Headline benchmark win reported in the review. */
   win: string;
   /** Current upstream PR status. */
   status: ContributionStatus;
@@ -19,11 +21,26 @@ export interface Contribution {
   date: string;
 }
 
+export function reviewRef(item: Contribution) {
+  return `${item.repo}${item.gerritRepoUrl ? " CL " : "#"}${item.prNumber}`;
+}
+
 /**
  * Open-source performance contributions (newest first).
  */
 export const contributions: Contribution[] = [
   // December 2026
+  {
+    project: "V8",
+    repo: "v8/v8",
+    gerritRepoUrl: "https://chromium.googlesource.com/v8/v8/",
+    prNumber: 9050432,
+    title: "[libsampler] Defer CPU frequency calibration until sampling starts",
+    url: "https://chromium-review.googlesource.com/c/v8/v8/+/9050432",
+    win: "6.77 → 3.75 ms median time to first output in d8 (250 paired launches, Linux x64)",
+    status: "open",
+    date: "2026-12-27",
+  },
   {
     project: "Git LFS",
     repo: "git-lfs/git-lfs",

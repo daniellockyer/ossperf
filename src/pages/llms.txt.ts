@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
   const projectSummary = projects
     .map(
       (project) =>
-        `- [${project.name}](https://ossperf.com${project.path}): ${project.count} ${project.count === 1 ? "PR" : "PRs"} (${project.mergedCount} merged)`,
+        `- [${project.name}](https://ossperf.com${project.path}): ${project.count} ${project.reviewShort} (${project.mergedCount} merged)`,
     )
     .join("\n");
 
@@ -34,10 +34,10 @@ export const GET: APIRoute = () => {
 
 > Open-source performance engineering contributions and benchmarked wins by Daniel Lockyer.
 
-ossperf.com is a running ledger of upstream pull requests focused on CPU profiling, hot-path optimization, memory/allocation reduction, SQL/N+1 elimination, bundle size, and CI/build speed across major open-source runtimes, compilers, and web applications.
+ossperf.com is a running ledger of upstream contributions focused on CPU profiling, hot-path optimization, memory/allocation reduction, SQL/N+1 elimination, bundle size, and CI/build speed across major open-source runtimes, compilers, and web applications.
 
 - **Author:** Daniel Lockyer (https://daniellockyer.com, https://github.com/daniellockyer, https://x.com/daniellockyer)
-- **Tracked contributions:** ${contributions.length} PRs (${mergedCount} merged, ${openCount} open, ${closedCount} closed without merging) across ${repoCount} repositories
+- **Tracked contributions:** ${contributions.length} total (${mergedCount} merged, ${openCount} open, ${closedCount} closed without merging) across ${repoCount} repositories
 - **Last updated:** ${latestDate}
 
 ## Breakdown by Project

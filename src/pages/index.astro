@@ -4,7 +4,7 @@ import ProjectTabs from "../components/ProjectTabs.astro";
 import ContribRow from "../components/ContribRow.astro";
 import Backers from "../components/Backers.astro";
 import Highlights from "../components/Highlights.astro";
-import { contributions } from "../data/contributions";
+import { contributions, reviewRef } from "../data/contributions";
 import {
   buildPersonSchema,
   formatRepoCount,
@@ -17,7 +17,7 @@ const stats = getSiteStats();
 
 const pageTitle =
   "ossperf.com — Open-Source Performance Contributions by Daniel Lockyer";
-const pageDescription = `${stats.totalCount} benchmarked open-source performance pull requests (${stats.mergedCount} merged across ${formatRepoCount(stats.repoCount)}) by Daniel Lockyer in OpenTelemetry, Node.js, LLVM, Git, LZ4, Ghost, Gumroad, and more.`;
+const pageDescription = `${stats.totalCount} benchmarked open-source performance contributions (${stats.mergedCount} merged across ${formatRepoCount(stats.repoCount)}) by Daniel Lockyer in OpenTelemetry, Node.js, LLVM, Git, LZ4, Ghost, Gumroad, and more.`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -52,10 +52,10 @@ const jsonLd = {
             "@type": "SoftwareSourceCode",
             name: item.title,
             url: item.url,
-            codeRepository: `https://github.com/${item.repo}`,
+            codeRepository: item.gerritRepoUrl ?? `https://github.com/${item.repo}`,
             datePublished: item.date,
             author: { "@id": "https://daniellockyer.com/#person" },
-            description: `${item.project} (${item.repo}#${item.prNumber}, ${item.status}): ${item.win}`,
+            description: `${item.project} (${reviewRef(item)}, ${item.status}): ${item.win}`,
           },
         })),
       },
@@ -75,7 +75,7 @@ const jsonLd = {
     </p>
     <div class="intro-meta">
       <p class="summary" id="contrib-summary">
-        {stats.totalCount} PRs &middot; {stats.mergedCount} merged &middot; {formatRepoCount(stats.repoCount)}
+        {stats.totalCount} contributions &middot; {stats.mergedCount} merged &middot; {formatRepoCount(stats.repoCount)}
       </p>
       <a
         href="https://github.com/sponsors/daniellockyer"

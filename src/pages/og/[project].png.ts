@@ -17,7 +17,7 @@ export const GET: APIRoute = ({ props }) => {
 
   const png = renderOgPng({
     titleLines: [project.name, "performance work."],
-    summary: `${project.count} ${project.count === 1 ? "PR" : "PRs"} · ${project.mergedCount} merged · ${formatRepoCount(project.repoCount)}`,
+    summary: `${project.count} ${project.reviewShort} · ${project.mergedCount} merged · ${formatRepoCount(project.repoCount)}`,
     rows: project.contributions.slice(0, 3),
   });
 

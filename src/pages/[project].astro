@@ -5,6 +5,7 @@ import ProjectTabs from "../components/ProjectTabs.astro";
 import ContribRow from "../components/ContribRow.astro";
 import Backers from "../components/Backers.astro";
 import Highlights from "../components/Highlights.astro";
+import { reviewRef } from "../data/contributions";
 import {
   buildPersonSchema,
   formatRepoCount,
@@ -28,8 +29,7 @@ const projects = getProjects();
 const stats = getSiteStats();
 
 const pageUrl = `https://ossperf.com${project.path}`;
-const prLabel = project.count === 1 ? "pull request" : "pull requests";
-const prShort = project.count === 1 ? "PR" : "PRs";
+const { reviewLabel: prLabel, reviewShort: prShort } = project;
 const repoPreview =
   project.repos.length <= 3
     ? project.repos.join(", ")
@@ -90,10 +90,10 @@ const jsonLd = {
             "@type": "SoftwareSourceCode",
             name: item.title,
             url: item.url,
-            codeRepository: `https://github.com/${item.repo}`,
+            codeRepository: item.gerritRepoUrl ?? `https://github.com/${item.repo}`,
             datePublished: item.date,
             author: { "@id": "https://daniellockyer.com/#person" },
-            description: `${item.project} (${item.repo}#${item.prNumber}, ${item.status}): ${item.win}`,
+            description: `${item.project} (${reviewRef(item)}, ${item.status}): ${item.win}`,
           },
         })),
       },
