@@ -25,6 +25,16 @@ export interface Contribution {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "Git LFS",
+    repo: "git-lfs/git-lfs",
+    prNumber: 6449,
+    title: "lfs: speed up pointer detection with literal searches",
+    url: "https://github.com/git-lfs/git-lfs/pull/6449",
+    win: "17.4% less elapsed time / 14.2% less CPU time for git lfs ls-files (30,000 files, 2% pointers)",
+    status: "open",
+    date: "2026-12-27",
+  },
+  {
     project: "scriptc",
     repo: "vercel-labs/scriptc",
     prNumber: 5797,
