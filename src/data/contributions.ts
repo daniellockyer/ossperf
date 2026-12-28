@@ -44,6 +44,16 @@ export const contributions: Contribution[] = [
   {
     project: "Git LFS",
     repo: "git-lfs/git-lfs",
+    prNumber: 6456,
+    title: "commands: skip checkout checks in ls-files --name-only",
+    url: "https://github.com/git-lfs/git-lfs/pull/6456",
+    win: "10% less elapsed time for git lfs ls-files --name-only (12,000 LFS paths, Linux, one CPU)",
+    status: "open",
+    date: "2026-12-27",
+  },
+  {
+    project: "Git LFS",
+    repo: "git-lfs/git-lfs",
     prNumber: 6455,
     title: "lfs: reuse the object scanner in fsck tree scans",
     url: "https://github.com/git-lfs/git-lfs/pull/6455",
@@ -288,7 +298,7 @@ export const contributions: Contribution[] = [
     title: "perf: skip mount enumeration for already detected mounts",
     url: "https://github.com/kubernetes-sigs/azurefile-csi-driver/pull/3583",
     win: "63.5% lower republish latency by default / 96% lower with 500 extra bind mounts",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
@@ -298,7 +308,7 @@ export const contributions: Contribution[] = [
     title: "perf: avoid a duplicate Azure disk GET in ControllerExpandVolume",
     url: "https://github.com/kubernetes-sigs/azuredisk-csi-driver/pull/4088",
     win: "2 → 1 disk GET per expansion / 27–47% lower latency on a local test server",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
