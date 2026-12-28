@@ -278,7 +278,7 @@ export const contributions: Contribution[] = [
     title: "perf: reuse the sanitized CSI request during log formatting",
     url: "https://github.com/kubernetes-sigs/azurefile-csi-driver/pull/3585",
     win: "7.1% lower republish latency / 25.1% fewer allocations without the token key",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
