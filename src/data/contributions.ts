@@ -398,7 +398,7 @@ export const contributions: Contribution[] = [
     title: "Reuse gzip writers when uploading job log chunks",
     url: "https://github.com/buildkite/agent/pull/4914",
     win: "1.51–13.50× faster client-side log processing (1–256 KiB chunks, no network)",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
@@ -418,7 +418,7 @@ export const contributions: Contribution[] = [
     title: "Speed up log redaction by skipping bytes that cannot start or continue a match",
     url: "https://github.com/buildkite/agent/pull/4909",
     win: "1.65× faster redaction on npm logs / 1.36× on 5,000 plain lines",
-    status: "open",
+    status: "merged",
     date: "2026-12-25",
   },
   {
@@ -528,7 +528,7 @@ export const contributions: Contribution[] = [
     title: "Reuse formatted timestamps across job log lines in the same write",
     url: "https://github.com/buildkite/agent/pull/4899",
     win: "26–61% less CPU time for local multiline log processing",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
@@ -538,7 +538,7 @@ export const contributions: Contribution[] = [
     title: "Speed up timestamping plain logs by skipping ANSI parsing",
     url: "https://github.com/buildkite/agent/pull/4898",
     win: "1.59× for 5,000 plain lines / 14.38× for one 4 KiB line",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
