@@ -328,7 +328,7 @@ export const contributions: Contribution[] = [
     title: "perf: skip mount table scans for already detected mounts",
     url: "https://github.com/kubernetes-sigs/azuredisk-csi-driver/pull/4086",
     win: "1.67 ms → 138 µs per publish retry (500 bind mounts)",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
