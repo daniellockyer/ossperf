@@ -508,7 +508,7 @@ export const contributions: Contribution[] = [
     title: "Compute the owner indexer API version once at registration",
     url: "https://github.com/actions/actions-runner-controller/pull/4786",
     win: "55.6–88.9% less time per owner index callback",
-    status: "open",
+    status: "merged",
     date: "2026-12-24",
   },
   {
