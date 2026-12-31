@@ -31,6 +31,36 @@ export function reviewRef(item: Contribution) {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "Ruby IPAddr",
+    repo: "ruby/ipaddr",
+    prNumber: 163,
+    title: "Insert IPv6 separators at fixed offsets in IPAddr#_to_string",
+    url: "https://github.com/ruby/ipaddr/pull/163",
+    win: "62% less time / 20 → 2 allocations per IPv6 to_string call (CRuby 4.2 dev, JIT off)",
+    status: "open",
+    date: "2026-12-31",
+  },
+  {
+    project: "Ruby IPAddr",
+    repo: "ruby/ipaddr",
+    prNumber: 162,
+    title: "Use a fixed H* format for IPAddr#hton",
+    url: "https://github.com/ruby/ipaddr/pull/162",
+    win: "30% less time for IPv4 hton and 25% less for IPv6 (CRuby 4.2 dev, JIT off)",
+    status: "open",
+    date: "2026-12-31",
+  },
+  {
+    project: "Ruby IPAddr",
+    repo: "ruby/ipaddr",
+    prNumber: 161,
+    title: "Use Integer#bit_length to compute IPAddr#prefix",
+    url: "https://github.com/ruby/ipaddr/pull/161",
+    win: "421 → 44 µs to tally prefix lengths across 200 mixed IPv4/IPv6 routes (CRuby 4.2 dev, JIT off)",
+    status: "open",
+    date: "2026-12-31",
+  },
+  {
     project: "V8",
     repo: "v8/v8",
     gerritRepoUrl: "https://chromium.googlesource.com/v8/v8/",
