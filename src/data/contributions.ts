@@ -31,6 +31,16 @@ export function reviewRef(item: Contribution) {
 export const contributions: Contribution[] = [
   // December 2026
   {
+    project: "CI & Tooling",
+    repo: "actions/toolkit",
+    prNumber: 2634,
+    title: "perf(cache): reuse the Azure download buffer across archive segments",
+    url: "https://github.com/actions/toolkit/pull/2634",
+    win: "28.4% lower peak Node RSS / 16.4% less time to download and extract a 1 GiB cache (local HTTP server)",
+    status: "open",
+    date: "2026-12-31",
+  },
+  {
     project: "Ruby IPAddr",
     repo: "ruby/ipaddr",
     prNumber: 163,
