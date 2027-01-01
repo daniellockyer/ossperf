@@ -378,7 +378,7 @@ export const contributions: Contribution[] = [
     title: "Overlap instance and volume lookups before EC2 attachment",
     url: "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/pull/3247",
     win: "1,502 → 1,001 ms per Multi-AZ attach (mock EC2, batching enabled)",
-    status: "open",
+    status: "closed",
     date: "2026-12-26",
   },
   {
@@ -388,7 +388,7 @@ export const contributions: Contribution[] = [
     title: "Keep the original batch deadline when duplicate tasks arrive",
     url: "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/pull/3246",
     win: "1,202 → 801 ms mean latency for 5 staggered attaches (mock EC2)",
-    status: "open",
+    status: "closed",
     date: "2026-12-26",
   },
   {
@@ -398,7 +398,7 @@ export const contributions: Contribution[] = [
     title: "Skip DescribeInstances before detaching EC2 volumes",
     url: "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/pull/3245",
     win: "4 → 3 EC2 calls / 551 ms saved per batched detach (mock EC2, two polls)",
-    status: "open",
+    status: "closed",
     date: "2026-12-26",
   },
   {
@@ -408,7 +408,7 @@ export const contributions: Contribution[] = [
     title: "Read Linux block device capacity directly with BLKGETSIZE64",
     url: "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/pull/3244",
     win: "1,121 → 139 µs per raw-block stats RPC on Linux",
-    status: "open",
+    status: "closed",
     date: "2026-12-26",
   },
   {
@@ -428,7 +428,7 @@ export const contributions: Contribution[] = [
     title: "Skip IOPS limit discovery when provisioning with default IOPS",
     url: "https://github.com/kubernetes-sigs/aws-ebs-csi-driver/pull/3243",
     win: "65 → 33 requests for 32 concurrent creates (local EC2 endpoint, cold cache)",
-    status: "open",
+    status: "closed",
     date: "2026-12-26",
   },
   {
