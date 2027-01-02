@@ -358,7 +358,7 @@ export const contributions: Contribution[] = [
     title: "perf: avoid spawning blockdev for Linux raw-block volume stats",
     url: "https://github.com/kubernetes-sigs/azuredisk-csi-driver/pull/4087",
     win: "88.9% lower raw-block RPC latency / 86.7% fewer heap bytes allocated",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
