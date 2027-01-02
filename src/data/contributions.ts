@@ -328,7 +328,7 @@ export const contributions: Contribution[] = [
     title: "perf: recheck the subnet cache after acquiring the provisioning lock",
     url: "https://github.com/kubernetes-sigs/azurefile-csi-driver/pull/3584",
     win: "16 → 1 subnet GET for 16 concurrent NFS requests (cold cache, simulated Azure)",
-    status: "open",
+    status: "merged",
     date: "2026-12-26",
   },
   {
